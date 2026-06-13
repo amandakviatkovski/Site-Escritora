@@ -1,0 +1,12 @@
+{
+  "name": "site-escritora",
+  "version": "1.0.0",
+  "description": "Site da Amanda Kviatkovski",
+  "main": "index.html",
+  "scripts": {
+    "build": "node build-posts.js"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3"
+  }
+}

@@ -481,3 +481,35 @@ body {
     border-radius: 8px; /* "8px" garante um visual moderno e levemente arredondado */
     overflow: hidden;
 }
+/* =========================
+   ESTILOS EXTRAS PARA POESIA
+========================= */
+
+/* Se você quer dar um estilo especial para blocos de poesia */
+.article-body blockquote.poetry {
+  font-style: normal;
+  text-align: center;
+  padding: 32px 24px;
+  background: rgba(254,199,36,0.06);
+  border: 1px solid rgba(254,199,36,0.12);
+  border-radius: 8px;
+}
+
+/* =========================
+   COMPATIBILIDADE COM MARKDOWN RENDERIZADO
+========================= */
+
+/* Garante que elementos gerados via innerHTML têm o CSS certo */
+.article-body > * {
+  position: relative;
+}
+
+/* Se houver divs dentro do artigo */
+.article-body div {
+  margin: 24px 0;
+}
+
+/* Espaçamento consistente entre parágrafos sequenciais */
+.article-body p + p {
+  margin-top: 16px;
+}

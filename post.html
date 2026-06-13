@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carregando Artigo — Amanda Kviatkovski</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23FEC724'>AK</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <style>
+    /* Estilo básico para o feedback de carregamento */
+    #loader {
+      text-align: center;
+      padding: 100px 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar navbar-light" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">Amanda Kviatkovski</a>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="livros.html">Livros</a>
+      <a href="blog.html" class="nav-active">Blog</a>
+      <a href="index.html#sobre">Sobre</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div id="loader">Buscando as palavras...</div>
+
+<main class="article-main" id="article-content" style="display: none;">
+
+  <header class="article-header">
+    <div class="article-header-inner">
+      <a href="blog.html" class="article-back">← Blog</a>
+      <span class="bento-cat" id="artigo-categoria">Categoria</span>
+      <h1 id="artigo-titulo">Título do Post</h1>
+      <div class="article-meta">
+        <span>Por Amanda Kviatkovski</span>
+        <span>·</span>
+        <span id="artigo-data">Data</span>
+        <span>·</span>
+        <span id="artigo-leitura">Tempo de leitura</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-cover" id="artigo-capa-container">
+    <img id="artigo-capa" src="" alt="Imagem de capa">
+  </div>
+
+  <div class="article-body" id="artigo-corpo"></div>
+
+  <div class="article-author">
+    <img src="fotos/amanda kviatkovski.png" alt="Amanda Kviatkovski" class="article-author-photo">
+    <div>
+      <strong>Amanda Kviatkovski</strong>
+      <p>Escritora, corredora e apreciadora das coisas simples da vida.</p>
+      <a href="https://instagram.com/amandakviatkovski" target="_blank" class="social-tag" style="margin-top:8px; display:inline-flex;">@amandakviatkovski</a>
+    </div>
+  </div>
+
+  <nav class="article-nav">
+    <a href="blog.html" class="article-nav-center" style="width: 100%; text-align: center;">Ver todos os artigos</a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-name">Amanda Kviatkovski</span>
+      <p class="footer-tagline">Poesias intensas como um café forte.</p>
+    </div>
+    <div class="footer-links">
+      <span class="footer-col-title">Navegação</span>
+      <a href="index.html">Início</a>
+      <a href="livros.html">Livros</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#sobre">Sobre</a>
+    </div>
+    <div class="footer-social">
+      <span class="footer-col-title">Redes sociais</span>
+      <a href="https://instagram.com/amandakviatkovski" target="_blank" class="footer-social-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.tiktok.com/@amandakviatkovski" target="_blank" class="footer-social-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+        TikTok
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Amanda Kviatkovski. Feito com intensidade.</span>
+  </div>
+</footer>
+
+<script>
+  // Menu Mobile
+  document.getElementById("navbar").classList.add("navbar-light");
+  document.getElementById("menu-toggle").addEventListener("click", () => {
+    document.getElementById("menu").classList.toggle("active");
+  });
+
+  // Configurações da API do seu GitHub
+  const username = "amandakviatkovski";
+  const repo = "Site-Escritora";
+
+  async function carregarArtigoDinamico() {
+    // Pega o nome do post pela URL (ex: post.html?p=o-que-a-poesia-me-ensinou)
+    const params = new URLSearchParams(window.location.search);
+    const nomePost = params.get('p');
+
+    if (!nomePost) {
+      window.location.href = 'blog.html';
+      return;
+    }
+
+    try {
+      // Pega o arquivo .md lá na pasta 'artigos' do seu repositório no GitHub
+      const response = await fetch(`https://api.github.com/repos/${username}/${repo}/contents/artigos/${nomePost}.md`);
+      if (!response.ok) throw new Error("Post não encontrado");
+      
+      const arquivo = await response.json();
+      const resConteudo = await fetch(arquivo.download_url);
+      const textoBruto = await resConteudo.text();
+
+      // Separa o cabeçalho (Frontmatter) do corpo de texto do Markdown
+      const partes = textoBruto.split(/---\r?\n/);
+      const metaLinhas = partes[1].split('\n');
+      const corpoMarkdown = partes.slice(2).join('---').trim();
+
+      // Mapeia as configurações do CMS (Título, imagem, categoria...)
+      const dados = {};
+      metaLinhas.forEach(linha => {
+        const [chave, ...val] = linha.split(':');
+        if (chave && val.length) {
+          dados[chave.trim()] = val.join(':').trim().replace(/^['"]|['"]$/g, "");
+        }
+      });
+
+      // Aplica os textos dinâmicos herdeiros do CMS no seu layout
+      document.getElementById("artigo-titulo").innerText = dados.title || "Sem título";
+      document.getElementById("artigo-categoria").innerText = dados.categoria || "Geral";
+      document.getElementById("artigo-leitura").innerText = dados.leitura || "3 min de leitura";
+      document.title = `${dados.title} — Amanda Kviatkovski`;
+
+      // Formata e exibe a data bonitinha
+      if (dados.date) {
+        const dataFormatada = new Date(dados.date).toLocaleDateString('pt-BR', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        }).replace('.', '');
+        document.getElementById("artigo-data").innerText = dataFormatada;
+      }
+
+      // Cuida da Imagem de Capa (se não tiver nenhuma no CMS, ele remove o bloco para não quebrar o layout)
+      if (dados.capa) {
+        // Se a imagem no markdown começar com "/", ajustamos para o caminho relativo correto do seu PC
+        let caminhoImagem = dados.capa;
+        if (caminhoImagem.startsWith('/')) {
+          caminhoImagem = caminhoImagem.substring(1);
+        }
+        document.getElementById("artigo-capa").src = caminhoImagem;
+      } else {
+        document.getElementById("artigo-capa-container").style.display = "none";
+      }
+
+      // Traduz o corpo do texto transformando quebras de linha normais em parágrafos HTML <p>
+      // Ele respeita citações básicas de forma muito elegante
+      const paragrafos = corpoMarkdown.split(/\n\s*\n/);
+      let corpoHTML = "";
+      
+      paragrafos.forEach((paragrafo, index) => {
+        let texto = paragrafo.trim();
+        if (!texto) return;
+
+        // Se for o primeiro parágrafo, adiciona automaticamente a sua classe estilizada ".article-lead"
+        if (index === 0) {
+          corpoHTML += `<p class="article-lead">${texto}</p>`;
+        } 
+        // Se começar com ">", vira um <blockquote> (Citação do seu estilo)
+        else if (texto.startsWith('>')) {
+          corpoHTML += `<blockquote>${texto.replace('>', '').trim()}</blockquote>`;
+        } 
+        // Se começar com "##", transforma em um subtítulo <h2>
+        else if (texto.startsWith('##')) {
+          corpoHTML += `<h2>${texto.replace('##', '').trim()}</h2>`;
+        }
+        // Parágrafo comum
+        else {
+          corpoHTML += `<p>${texto}</p>`;
+        }
+      });
+
+      document.getElementById("artigo-corpo").innerHTML = corpoHTML;
+
+      // Mostra o conteúdo do artigo e esconde o "Buscando as palavras"
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("article-content").style.display = "block";
+
+    } catch (e) {
+      console.error(e);
+      document.getElementById("loader").innerHTML = "<p>Ocorreu um erro ao carregar este texto. Verifique se ele foi publicado corretamente no CMS.</p><br><a href='blog.html' style='color:#111; font-weight:600;'>← Voltar ao Blog</a>";
+    }
+  }
+
+  // Executa a busca assim que a página abre
+  carregarArtigoDinamico();
+</script>
+</body>
+</html>

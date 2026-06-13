@@ -1,0 +1,22 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "fotos/blog"
+public_folder: "/fotos/blog"
+
+collections:
+  - name: "artigos"
+    label: "Artigos"
+    folder: "artigos"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime" }
+      - { label: "Categoria", name: "categoria", widget: "select",
+          options: ["Poesia", "Vida", "Leituras", "Escrita"] }
+      - { label: "Tempo de leitura", name: "leitura", widget: "string", hint: "Ex: 4 min de leitura" }
+      - { label: "Imagem de capa", name: "capa", widget: "image", required: false }
+      - { label: "Resumo", name: "excerpt", widget: "text" }
+      - { label: "Conteúdo", name: "body", widget: "markdown" }

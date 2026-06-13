@@ -1,0 +1,23 @@
+##DIA 10/06
+    continuar no css do artigo de blog.
+    ver como escrever o artigo no cms do netflify como o claude falou.
+    fazer perguntas estratégicas para a FAQ.
+    melhorar a header.
+    fazer pdf do primeiro capítulo do livro.
+
+##11/06
+    nao sei o que fiz no blog. quero automatizar alguma coisa. 
+        resumo: index.html
+        → não tem script do blog
+        → tem só scripts da home
+
+        blog.html
+        → tem a estrutura do blog
+        → tem <div id="blog-list"></div>
+        → tem o script que busca artigos.json
+
+        artigos.json
+        → lista os artigos
+        → quando você adiciona um artigo ali, ele aparece no blog
+        mas pelo jeito isso nao funcionou. 
+        tem que ver a questão das tags no blog. e também o seo.

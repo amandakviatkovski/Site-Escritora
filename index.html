@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amanda Kviatkovski</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23FEC724'>AK</text></svg>">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">Amanda Kviatkovski</a>
+
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="#comecar">Por onde começar</a>
+      <a href="#livros">Livros</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">FAQ</a>
+      <a href="blog.html">Blog</a>
+      <a href="newsletter.html">Newsletter</a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-box">
+
+    <div class="hero-left">
+      <span class="hero-eyebrow">Bestseller Amazon</span>
+
+      <h1>Poesias intensas como um café forte</h1>
+
+      <p class="sub">
+        <strong style="color:#F5F5F5; opacity:0.95;">+1 milhão de páginas lidas na Amazon.</strong><br>
+        Baixe o primeiro capítulo do meu livro gratuitamente.
+      </p>
+
+      <form class="form-glass" name="newsletter" method="POST" data-netlify="true" id="newsletter-form">
+        <input type="hidden" name="form-name" value="newsletter">
+        <input type="email" name="email" placeholder="Seu e-mail" required class="input-glass">
+        <button type="submit" id="submit-btn">Baixar capítulo</button>
+      </form>
+
+      <div class="hero-proof">
+        <span>Poesias que te fazem chorar</span>
+        <span>+1 milhão de páginas lidas</span>
+        <span>Exposição internacional em Londres</span>
+      </div>
+
+      <div id="download-area" class="download-glass">
+        <a href="LINK-DO-SEU-PDF-AQUI.pdf" download>📥 Baixar meu capítulo agora</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="fotos/poesias.jpg" class="book-cover" alt="Capa do livro">
+    </div>
+
+  </div>
+</section>
+
+<!-- POR ONDE COMEÇAR -->
+<section class="start" id="comecar" data-theme="light">
+  <h2>Por onde começar?</h2>
+  <p class="section-sub">Escolha um livro de acordo com seu humor</p>
+
+  <div class="start-grid">
+    <a href="https://www.amazon.com.br/Celeiro-entre-mundos-Amanda-Kviatkovski-ebook/dp/B0G6X173KH?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="start-card">
+      <span class="icon">📖</span>Quero mistério
+    </a>
+
+    <a href="https://www.amazon.com.br/primavera-escura-sem-suas-cores-ebook/dp/B0CHTBQLCZ?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="start-card">
+      <span class="icon">✨</span>Quero me emocionar
+    </a>
+
+    <a href="https://www.amazon.com.br/Poesias-x%C3%ADcaras-caf%C3%A9-vezes-ch%C3%A1-ebook/dp/B08W5D2PPN?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="start-card">
+      <span class="icon">☕</span>Quero pensar na vida
+    </a>
+
+    <a href="https://www.amazon.com.br/Raio-sol-digno-ser-amado-ebook/dp/B09P22266V?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="start-card">
+      <span class="icon">☀️</span>Quero romance
+    </a>
+
+    <a href="https://www.amazon.com.br/corte-minhas-asas-Amanda-Kviatkovski-ebook/dp/B09S3G8FNH?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="start-card">
+      <span class="icon">🔥</span>Quero intensidade
+    </a>
+
+    <a href="https://www.amazon.com.br/Mem%C3%B3rias-felino-solit%C3%A1rio-Amanda-Kviatkovski-ebook/dp/B0CW1NMCF4?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="start-card">
+      <span class="icon">⏳</span>Quero algo rápido
+    </a>
+  </div>
+</section>
+
+<!-- LIVROS -->
+<section class="books" id="livros" data-theme="light">
+  <div class="books-glass">
+    <h2>Livros da Amanda</h2>
+
+    <div class="books-grid">
+
+      <div class="book-card">
+        <img src="fotos/poesias.jpg" alt="Livro Poesias e xícaras de café">
+        <div class="book-info">
+          <a href="https://www.amazon.com.br/Poesias-x%C3%ADcaras-caf%C3%A9-vezes-ch%C3%A1-ebook/dp/B08W5D2PPN?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="btn-amazon">
+            Amazon
+          </a>
+          <a href="https://loja.uiclap.com/titulo/ua29250/" target="_blank" class="btn-uiclap">
+            Uiclap
+          </a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="fotos/a primavera.jpg" alt="Livro A primavera é escura sem suas cores">
+        <div class="book-info">
+          <a href="https://www.amazon.com.br/primavera-escura-sem-suas-cores-ebook/dp/B0CHTBQLCZ?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="btn-amazon">
+            Amazon
+          </a>
+          <a href="https://loja.uiclap.com/titulo/ua38945/" target="_blank" class="btn-uiclap">
+            Uiclap
+          </a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="fotos/forte como uma arvore.jpg" alt="Livro Forte como uma árvore">
+        <div class="book-info">
+          <a href="https://www.amazon.com.br/Forte-como-%C3%A1rvore-fr%C3%A1gil-galho-ebook/dp/B0982DVC32/" target="_blank" class="btn-amazon">
+            Amazon
+          </a>
+          <a href="https://loja.uiclap.com/titulo/ua174564/" target="_blank" class="btn-uiclap">
+            Uiclap
+          </a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="https://m.media-amazon.com/images/I/815NxqrDtKL._SY466_.jpg" alt="Livro Celeiro entre mundos">
+        <div class="book-info">
+          <a href="https://www.amazon.com.br/Celeiro-entre-mundos-Amanda-Kviatkovski-ebook/dp/B0G6X173KH?ref_=ast_author_dp_rw&th=1&psc=1&dib=eyJ2IjoiMSJ9.IXrWcYvXDN68IbSIiBdIU-5UVPFGnOFifa_7kq--CW7GORCnfwowu1ATSx4pG9-9zK7ypQNV7TmfXKD-cPlUTAXmYVJ7BGi4nQeKw2aZBKuIUtVn1MXeoDvMXdFZMZr3EWAZZVME1fAlSi3Cc5QHzmGOy7bREEvIEwgXm_eMhRcVbXE7QFbX_tML5KB74cyo7srDisFZh1SCYzYvH5DzKQ.oiB6cnxxuS-U7_NLWFgqTtO_SqDfaisBPuib7gPsARs&dib_tag=AUTHOR" target="_blank" class="btn-amazon">
+            Amazon
+          </a>
+          <span class="btn-uiclap btn-uiclap-disabled">
+            Uiclap
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="https://www.amazon.com.br/stores/author/B096KYZVXV/allbooks" target="_blank" class="books-link">Ver todos os livros →</a>
+  </div>
+</section>
+
+<!-- SOBRE A AUTORA -->
+<section class="about" id="sobre" data-theme="dark">
+  <div class="about-inner">
+
+    <div class="about-photo">
+      <img src="fotos/amanda kviatkovski.png" alt="Amanda Kviatkovski">
+    </div>
+
+    <div class="about-text">
+      <span class="hero-eyebrow" style="color:#FEC724;">Sobre a autora</span>
+
+      <h2>Amanda Kviatkovski</h2>
+
+      <p>Amanda Kviatkovski é natural do Paraná, formada em Marketing Digital e MBA em Comunicação e Marketing. Apaixonada por neurociência, é também corredora e aprecia as coisas simples da vida.</p>
+
+      <p>Com 17 anos, lançou seu primeiro livro <em>"Poesias e xícaras de café (às vezes chá)"</em>. Suas obras já foram utilizadas em provas de concursos públicos e em aulas do ensino médio, e a autora participou de uma exposição internacional em Londres, sendo uma das poucas brasileiras presentes.</p>
+
+      <p>Entre suas inspirações literárias estão Fiódor Dostoiévski, Ernest Hemingway, Clarice Lispector e Lucy Maud Montgomery.</p>
+
+      <div class="about-socials">
+        <a href="https://instagram.com/amandakviatkovski" target="_blank" class="social-tag">
+          @amandakviatkovski
+        </a>
+
+        <a href="https://instagram.com/amandakviatkovski.en" target="_blank" class="social-tag">
+          @amandakviatkovski.en
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" data-theme="dark">
+  <h2>Perguntas frequentes</h2>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-question">Por onde começar?</button>
+      <p class="faq-answer">Escolha pelo que você quer sentir. Se quer algo leve, comece pelos livros mais curtos. Se quer emoção, vá pelos mais intensos.</p>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Os livros têm ordem?</button>
+      <p class="faq-answer">Não. Cada história é independente, então você pode começar por qualquer livro.</p>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Onde posso comprar os livros?</button>
+      <p class="faq-answer">Você pode acessar a página "Livros" e escolher o título que mais combina com você.</p>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Os livros estão disponíveis na Amazon?</button>
+      <p class="faq-answer">Sim. Alguns livros estão disponíveis na Amazon em formato digital e/ou físico.</p>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Posso ler pelo Kindle Unlimited?</button>
+      <p class="faq-answer">Se o livro estiver disponível no Kindle Unlimited, essa informação aparecerá na página dele.</p>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Que tipo de histórias eu vou encontrar?</button>
+      <p class="faq-answer">Histórias emocionais, intensas, poéticas e com personagens que sentem demais.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <span class="footer-name">Amanda Kviatkovski</span>
+      <p class="footer-tagline">Poesias intensas como um café forte.</p>
+    </div>
+
+    <div class="footer-links">
+      <span class="footer-col-title">Navegação</span>
+      <a href="index.html">Início</a>
+      <a href="livros.html">Livros</a>
+      <a href="blog.html">Blog</a>
+      <a href="#sobre">Sobre</a>
+    </div>
+
+    <div class="footer-social">
+      <span class="footer-col-title">Redes sociais</span>
+
+      <a href="https://instagram.com/amandakviatkovski" target="_blank" class="footer-social-link">
+        Instagram
+      </a>
+
+      <a href="https://www.tiktok.com/@amandakviatkovski" target="_blank" class="footer-social-link">
+        TikTok
+      </a>
+
+      <a href="https://br.pinterest.com/Amandakviatkovski_/" target="_blank" class="footer-social-link">
+        Pinterest
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Amanda Kviatkovski. Feito com intensidade.</span>
+  </div>
+</footer>
+
+<!-- NETLIFY IDENTITY -->
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+<script>
+  // formulário newsletter
+  const form = document.getElementById("newsletter-form");
+  const downloadArea = document.getElementById("download-area");
+  const button = document.getElementById("submit-btn");
+
+  if (form && downloadArea && button) {
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      button.textContent = "Enviando...";
+      button.style.opacity = "0.7";
+
+      try {
+        await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+
+        form.style.opacity = "0";
+        form.style.transform = "translateY(-10px)";
+
+        setTimeout(() => {
+          form.style.display = "none";
+          downloadArea.style.display = "block";
+        }, 300);
+
+      } catch (error) {
+        alert("Erro ao enviar. Tente novamente.");
+        button.textContent = "Baixar capítulo";
+        button.style.opacity = "1";
+      }
+    });
+  }
+
+  // menu mobile
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("menu");
+
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+  }
+
+  // FAQ
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const question = item.querySelector(".faq-question");
+
+    if (question) {
+      question.addEventListener("click", () => {
+        item.classList.toggle("active");
+      });
+    }
+  });
+
+  // navbar muda cor conforme a seção
+  const navbar = document.getElementById("navbar");
+
+  function updateNavbar() {
+    if (!navbar) return;
+
+    const scrollY = window.scrollY + navbar.offsetHeight + 1;
+    let currentTheme = "dark";
+
+    document.querySelectorAll("section[data-theme]").forEach(section => {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+
+      if (scrollY >= top && scrollY < bottom) {
+        currentTheme = section.getAttribute("data-theme");
+      }
+    });
+
+    const footer = document.querySelector("footer");
+
+    if (footer && scrollY >= footer.offsetTop) {
+      currentTheme = "dark";
+    }
+
+    if (currentTheme === "light") {
+      navbar.classList.add("navbar-light");
+      navbar.classList.remove("navbar-dark");
+    } else {
+      navbar.classList.add("navbar-dark");
+      navbar.classList.remove("navbar-light");
+    }
+  }
+
+  window.addEventListener("scroll", updateNavbar, { passive: true });
+  window.addEventListener("load", updateNavbar);
+
+  // Netlify Identity
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+[
+  {
+    "titulo": "Poema para sentir",
+    "categoria": "poesia",
+    "resumo": "Uma leitura breve, sensível e intensa.",
+    "data": "12 jun 2026",
+    "tempo": "1 min de leitura",
+    "link": "artigos/1-poema para sentir.html",
+    "imagem": "fotos/blog/artigo1.jpg",
+    "destaque": true
+  },
+  {
+    "titulo": "Poema para sentir II",
+    "categoria": "poesia",
+    "resumo": "Mais um texto para atravessar com calma.",
+    "data": "12 jun 2026",
+    "tempo": "1 min de leitura",
+    "link": "artigos/2-poema para sentir.html",
+    "imagem": "fotos/blog/artigo2.jpg"
+  },
+  {
+    "titulo": "Artigo 3",
+    "categoria": "poesia",
+    "resumo": "Texto publicado no blog.",
+    "data": "12 jun 2026",
+    "tempo": "1 min de leitura",
+    "link": "artigos/3-.html",
+    "imagem": "fotos/blog/artigo3.jpg"
+  },
+  {
+    "titulo": "Artigo 4",
+    "categoria": "poesia",
+    "resumo": "Texto publicado no blog.",
+    "data": "12 jun 2026",
+    "tempo": "1 min de leitura",
+    "link": "artigos/4-.html"
+  },
+  {
+    "titulo": "Artigo 5",
+    "categoria": "poesia",
+    "resumo": "Texto publicado no blog.",
+    "data": "12 jun 2026",
+    "tempo": "1 min de leitura",
+    "link": "artigos/1-poema para sentir.html"
+  }
+]

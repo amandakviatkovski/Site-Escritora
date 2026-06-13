@@ -136,46 +136,79 @@
     return dados;
   }
 
-  // Função para converter markdown simples em HTML
+  // Função MELHORADA para converter markdown em HTML
   function converterMarkdown(texto) {
     // Remove frontmatter
     texto = texto.replace(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/, "");
+    
+    // Remove barras invertidas estranhas que o CMS às vezes adiciona
+    texto = texto.replace(/\\\n/g, "\n");
+    texto = texto.replace(/\\/g, "");
 
-    // Dividir em parágrafos
-    const paragrafos = texto.split(/\n\s*\n/);
     let html = "";
+    let linhas = texto.split("\n");
+    let i = 0;
+    let primeiroBloco = true;
 
-    paragrafos.forEach((paragrafo, index) => {
-      let texto = paragrafo.trim();
-      if (!texto) return;
+    while (i < linhas.length) {
+      let linha = linhas[i];
 
-      // Primeiro parágrafo com classe especial
-      if (index === 0) {
-        html += `<p class="article-lead">${texto}</p>`;
+      // Pula linhas vazias
+      if (linha.trim() === "") {
+        i++;
+        continue;
       }
-      // Citações (começam com >)
-      else if (texto.startsWith(">")) {
-        html += `<blockquote>${texto.replace(/^>\s*/, "").trim()}</blockquote>`;
+
+      // BLOCKQUOTES (citações que começam com >)
+      if (linha.trim().startsWith(">")) {
+        let blockquote = [];
+        while (i < linhas.length && linhas[i].trim().startsWith(">")) {
+          blockquote.push(linhas[i].replace(/^\s*>\s*/, "").trim());
+          i++;
+        }
+        html += `<blockquote>${blockquote.join("<br>")}</blockquote>`;
+        continue;
       }
-      // Títulos (## título)
-      else if (texto.startsWith("##")) {
-        html += `<h2>${texto.replace(/^##\s*/, "").trim()}</h2>`;
+
+      // TÍTULOS (## título ou # título)
+      if (linha.trim().startsWith("##")) {
+        html += `<h2>${linha.replace(/^#+\s*/, "").trim()}</h2>`;
+        i++;
+        continue;
       }
-      // Bold (**texto**)
-      else if (texto.includes("**")) {
-        texto = texto.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-        html += `<p>${texto}</p>`;
+
+      if (linha.trim().startsWith("#")) {
+        html += `<h3>${linha.replace(/^#+\s*/, "").trim()}</h3>`;
+        i++;
+        continue;
       }
-      // Itálico (*texto*)
-      else if (texto.includes("*")) {
-        texto = texto.replace(/\*(.*?)\*/g, "<em>$1</em>");
-        html += `<p>${texto}</p>`;
+
+      // PRIMEIRO PARÁGRAFO com classe especial
+      if (primeiroBloco && linha.trim() !== "") {
+        // Processa bold e itálico
+        let textoProcessado = linha
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.*?)\*/g, "<em>$1</em>");
+        
+        html += `<p class="article-lead">${textoProcessado}</p>`;
+        primeiroBloco = false;
+        i++;
+        continue;
       }
-      // Parágrafo normal
-      else {
-        html += `<p>${texto}</p>`;
+
+      // PARÁGRAFOS NORMAIS
+      if (linha.trim() !== "") {
+        // Processa bold e itálico
+        let textoProcessado = linha
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.*?)\*/g, "<em>$1</em>");
+        
+        html += `<p>${textoProcessado}</p>`;
+        primeiroBloco = false;
       }
-    });
+
+      i++;
+    }
 
     return html;
   }
@@ -192,7 +225,7 @@
     try {
       console.log(`🔄 Carregando artigo: ${nomePost}`);
 
-      // Carrega o arquivo .md localmente (não da API do GitHub)
+      // Carrega o arquivo .md localmente
       const response = await fetch(`/artigos/${nomePost}.md`);
 
       if (!response.ok) {
@@ -233,7 +266,7 @@
         document.getElementById("artigo-capa-container").style.display = "none";
       }
 
-      // Converter markdown para HTML
+      // Converter markdown para HTML (agora MELHORADO)
       const corpoHTML = converterMarkdown(textoBruto);
       document.getElementById("artigo-corpo").innerHTML = corpoHTML;
 

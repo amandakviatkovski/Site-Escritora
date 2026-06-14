@@ -20,16 +20,22 @@
 </head>
 <body>
 
-<header class="navbar navbar-light" id="navbar">
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index.html" class="navbar-logo">Amanda Kviatkovski</a>
+
     <nav id="menu">
       <a href="index.html">Início</a>
-      <a href="livros.html">Livros</a>
-      <a href="blog.html" class="nav-active">Blog</a>
-      <a href="index.html#sobre">Sobre</a>
+      <a href="#comecar">Por onde começar</a>
+      <a href="#livros">Livros</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">FAQ</a>
+      <a href="blog.html">Blog</a>
+      <a href="newsletter.html">Newsletter</a>
     </nav>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
   </div>
 </header>
 
@@ -136,12 +142,12 @@
     return dados;
   }
 
-  // Função MELHORADA para converter markdown em HTML
+  // ✨ FUNÇÃO MELHORADA PARA CONVERTER MARKDOWN
   function converterMarkdown(texto) {
     // Remove frontmatter
     texto = texto.replace(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/, "");
     
-    // Remove barras invertidas estranhas que o CMS às vezes adiciona
+    // Remove barras invertidas estranhas
     texto = texto.replace(/\\\n/g, "\n");
     texto = texto.replace(/\\/g, "");
 
@@ -153,7 +159,7 @@
     while (i < linhas.length) {
       let linha = linhas[i];
 
-      // Pula linhas vazias
+      // Pula linhas vazias (mas não para quando houver conteúdo depois)
       if (linha.trim() === "") {
         i++;
         continue;
@@ -183,28 +189,43 @@
         continue;
       }
 
-      // PRIMEIRO PARÁGRAFO com classe especial
-      if (primeiroBloco && linha.trim() !== "") {
-        // Processa bold e itálico
-        let textoProcessado = linha
-          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-          .replace(/\*(.*?)\*/g, "<em>$1</em>");
-        
-        html += `<p class="article-lead">${textoProcessado}</p>`;
-        primeiroBloco = false;
-        i++;
-        continue;
-      }
-
-      // PARÁGRAFOS NORMAIS
+      // PARÁGRAFOS E VERSOS
+      // Agrupa linhas consecutivas (sem linhas vazias) em um único parágrafo
       if (linha.trim() !== "") {
-        // Processa bold e itálico
-        let textoProcessado = linha
-          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-          .replace(/\*(.*?)\*/g, "<em>$1</em>");
+        let bloco = [];
         
-        html += `<p>${textoProcessado}</p>`;
-        primeiroBloco = false;
+        // Coleta todas as linhas consecutivas até uma linha vazia
+        while (i < linhas.length && linhas[i].trim() !== "") {
+          // Ignora linhas que são apenas whitespace
+          if (linhas[i].trim()) {
+            bloco.push(linhas[i]);
+          }
+          i++;
+        }
+
+        if (bloco.length > 0) {
+          // Processa cada linha do bloco
+          let linhasProcessadas = bloco.map(l => {
+            return l
+              .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+              .replace(/\*(.*?)\*/g, "<em>$1</em>")
+              .trim();
+          });
+
+          // Junta as linhas com <br> (quebra de linha HTML)
+          let conteudoBloco = linhasProcessadas.join("<br>");
+
+          // Aplica a classe "article-lead" APENAS no primeiro parágrafo
+          if (primeiroBloco) {
+            html += `<p class="article-lead">${conteudoBloco}</p>`;
+            primeiroBloco = false;
+          } else {
+            // Todos os outros parágrafos com tamanho consistente
+            html += `<p>${conteudoBloco}</p>`;
+          }
+        }
+
+        continue;
       }
 
       i++;
@@ -266,7 +287,7 @@
         document.getElementById("artigo-capa-container").style.display = "none";
       }
 
-      // Converter markdown para HTML (agora MELHORADO)
+      // Converter markdown para HTML (CORRIGIDO!)
       const corpoHTML = converterMarkdown(textoBruto);
       document.getElementById("artigo-corpo").innerHTML = corpoHTML;
 

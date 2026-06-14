@@ -2,31 +2,37 @@
    BODY OVERRIDE — páginas de blog/artigo
 ========================= */
 body {
-  background: #FAFAFA !important;
+  background: #FAFAFA;
   color: #1B1B1B;
 }
 
-/* =========================
-   BLOG — estilos extras
-   Importa o style.css base
-========================= */
 
-/* Navbar sempre clara no blog */
+/* =========================
+   NAVBAR — Blog pages sempre clara
+========================= */
 .navbar-light {
-  background: #F2F2F2 !important;
-  box-shadow: 0 1px 0 rgba(27,27,27,0.08) !important;
+  background: rgba(242,242,242,0.9);
+  box-shadow: 0 1px 0 rgba(27,27,27,0.08);
 }
+
 .navbar-light .navbar-logo,
 .navbar-light nav a {
-  color: #1B1B1B !important;
+  color: #1B1B1B;
 }
-.navbar-light nav a:hover { color: #A23B34 !important; }
-.navbar-light .menu-toggle { color: #1B1B1B !important; }
+
+.navbar-light nav a:hover {
+  color: #A23B34;
+}
+
+.navbar-light .menu-toggle {
+  color: #1B1B1B;
+}
 
 .nav-active {
-  opacity: 1 !important;
-  font-weight: 600 !important;
+  opacity: 1;
+  font-weight: 600;
 }
+
 
 /* =========================
    HERO DO BLOG
@@ -59,6 +65,7 @@ body {
   opacity: 0.5;
   line-height: 1.7;
 }
+
 
 /* =========================
    FILTROS
@@ -103,6 +110,7 @@ body {
   border-color: #1B1B1B;
 }
 
+
 /* =========================
    BENTO GRID
 ========================= */
@@ -120,9 +128,19 @@ body {
   gap: 16px;
 }
 
-.bento-large { grid-column: span 2; grid-row: span 2; }
-.bento-medium { grid-column: span 1; }
-.bento-small { grid-column: span 1; background: #F2F2F2; }
+.bento-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento-medium {
+  grid-column: span 1;
+}
+
+.bento-small {
+  grid-column: span 1;
+  background: #F2F2F2;
+}
 
 .bento-card {
   border-radius: 14px;
@@ -145,9 +163,19 @@ body {
   color: inherit;
 }
 
-.bento-img-wrap { width: 100%; overflow: hidden; flex-shrink: 0; }
-.bento-large .bento-img-wrap { height: 280px; }
-.bento-medium .bento-img-wrap { height: 160px; }
+.bento-img-wrap {
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bento-large .bento-img-wrap {
+  height: 280px;
+}
+
+.bento-medium .bento-img-wrap {
+  height: 160px;
+}
 
 .bento-img-wrap img {
   width: 100%;
@@ -156,9 +184,22 @@ body {
   transition: transform 0.4s ease;
 }
 
-.bento-card:hover .bento-img-wrap img { transform: scale(1.04); }
-.bento-content { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.bento-large .bento-content { padding: 24px; gap: 12px; }
+.bento-card:hover .bento-img-wrap img {
+  transform: scale(1.04);
+}
+
+.bento-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.bento-large .bento-content {
+  padding: 24px;
+  gap: 12px;
+}
 
 .bento-cat {
   font-size: 10px;
@@ -180,13 +221,35 @@ body {
   letter-spacing: 0.01em;
 }
 
-.bento-large h2 { font-size: 20px; }
-.bento-excerpt { font-size: 13px; color: #1B1B1B; opacity: 0.55; line-height: 1.6; }
-.bento-meta { display: flex; gap: 6px; font-size: 11px; color: #1B1B1B; opacity: 0.35; margin-top: auto; padding-top: 8px; }
-.bento-small .bento-content { justify-content: space-between; min-height: 130px; }
+.bento-large h2 {
+  font-size: 20px;
+}
+
+.bento-excerpt {
+  font-size: 13px;
+  color: #1B1B1B;
+  opacity: 0.55;
+  line-height: 1.6;
+}
+
+.bento-meta {
+  display: flex;
+  gap: 6px;
+  font-size: 11px;
+  color: #1B1B1B;
+  opacity: 0.35;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.bento-small .bento-content {
+  justify-content: space-between;
+  min-height: 130px;
+}
+
 
 /* =========================
-   ARTIGO — PÁGINA INTERNA (ESTILOS RUSTICOS E DINÂMICOS)
+   ARTIGO — PÁGINA INTERNA
 ========================= */
 .article-main {
   max-width: 700px;
@@ -218,7 +281,9 @@ body {
   transition: opacity 0.2s;
 }
 
-.article-back:hover { opacity: 1; }
+.article-back:hover {
+  opacity: 1;
+}
 
 .article-header h1 {
   font-size: 34px;
@@ -237,7 +302,10 @@ body {
   flex-wrap: wrap;
 }
 
-/* Capas e figuras */
+
+/* =========================
+   FIGURAS E CAPAS
+========================= */
 .article-cover {
   margin: 0 -24px 48px;
   max-width: calc(700px + 48px);
@@ -252,8 +320,15 @@ body {
   overflow: hidden;
 }
 
-.article-figure { margin: 32px -24px; }
-.article-figure img { width: 100%; border-radius: 8px; }
+.article-figure {
+  margin: 32px -24px;
+}
+
+.article-figure img {
+  width: 100%;
+  border-radius: 8px;
+}
+
 .article-figure figcaption {
   text-align: center;
   font-size: 12px;
@@ -263,39 +338,54 @@ body {
   padding: 0 24px;
 }
 
+
 /* =========================
-   ELEMENTOS DO CORPO DO TEXTO (MARKDOWN RENDERIZADO)
+   CORPO DO ARTIGO — MARKDOWN RENDERIZADO
 ========================= */
 .article-body {
   padding-top: 32px;
   font-family: 'Montserrat', sans-serif;
 }
 
-/* Parágrafos dinâmicos */
-.article-body p {
+/* TODOS OS PARÁGRAFOS — MESMO TAMANHO */
+.article-body p,
+.article-body blockquote,
+.article-body li {
+  font-family: 'Montserrat', sans-serif;
   font-size: 16px;
-  line-height: 1.85;
+  line-height: 1.75;
   color: #1B1B1B;
   opacity: 0.75;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   letter-spacing: 0.01em;
 }
 
-/* Parágrafo de introdução (Lead) */
-.article-body .article-lead,
-.article-body p:first-of-type {
-  font-size: 20px !important;
-  font-weight: 300 !important;
-  line-height: 1.7 !important;
-  color: #1B1B1B !important;
-  opacity: 1 !important;
-  margin-bottom: 32px !important;
+/* Parágrafo de introdução (Lead) — MESMO TAMANHO dos outros! */
+.article-body .article-lead {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #1B1B1B;
+  opacity: 0.75;
+  margin-bottom: 18px;
+  letter-spacing: 0.01em;
 }
 
-/* Cabeçalhos internos do texto */
+/* TÍTULOS — Apenas h1 até h6 com tamanhos diferentes e NEGRITO */
+.article-body h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1B1B1B;
+  margin: 48px 0 20px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
 .article-body h2 {
-  font-size: 22px;
-  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
   color: #1B1B1B;
   margin: 48px 0 20px;
   letter-spacing: 0.01em;
@@ -303,25 +393,52 @@ body {
 }
 
 .article-body h3 {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
   color: #1B1B1B;
   margin: 40px 0 16px;
   letter-spacing: 0.01em;
+  line-height: 1.3;
 }
 
-/* Citações e Poemas Padrão */
+.article-body h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1B1B1B;
+  margin: 36px 0 12px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.article-body h5 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1B1B1B;
+  margin: 32px 0 12px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.article-body h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1B1B1B;
+  margin: 28px 0 12px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+/* Blockquotes — MESMO TAMANHO dos parágrafos */
 .article-body blockquote {
-  border-left: 4px solid #FEC724 !important;
-  padding: 8px 0 8px 28px !important;
-  margin: 40px 0 !important;
-  font-size: 18px !important;
-  font-style: italic !important;
-  font-weight: 300 !important;
-  color: #1B1B1B !important;
-  line-height: 1.7 !important;
-  background: rgba(254,199,36,0.04) !important;
-  border-radius: 0 8px 8px 0 !important;
+  border-left: 4px solid #FEC724;
+  padding: 8px 0 8px 28px;
+  margin: 40px 0;
+  background: rgba(254,199,36,0.04);
+  border-radius: 0 8px 8px 0;
 }
 
 .article-body blockquote br {
@@ -330,25 +447,55 @@ body {
   margin: 8px 0;
 }
 
-/* Formatação fina de texto */
-.article-body strong { font-weight: 700; color: #1B1B1B; }
-.article-body em { font-style: italic; color: #1B1B1B; }
+/* Formatação de texto */
+.article-body strong {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #1B1B1B;
+}
 
-/* Links nos textos */
+.article-body em {
+  font-family: 'Montserrat', sans-serif;
+  font-style: italic;
+  color: #1B1B1B;
+}
+
+/* Links */
 .article-body a {
   color: #A23B34;
   text-decoration: underline;
   transition: opacity 0.2s;
 }
-.article-body a:hover { opacity: 0.8; }
 
-/* Listas geradas por Markdown */
-.article-body ul, .article-body ol { margin: 24px 0; padding-left: 28px; }
-.article-body ul { list-style-type: disc; }
-.article-body ol { list-style-type: decimal; }
-.article-body li { margin-bottom: 12px; font-size: 16px; line-height: 1.85; color: #1B1B1B; opacity: 0.75; }
+.article-body a:hover {
+  opacity: 0.8;
+}
 
-/* Elementos de quebra */
+/* Listas — MESMO TAMANHO dos parágrafos */
+.article-body ul,
+.article-body ol {
+  margin: 24px 0;
+  padding-left: 28px;
+}
+
+.article-body ul {
+  list-style-type: disc;
+}
+
+.article-body ol {
+  list-style-type: decimal;
+}
+
+.article-body li {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #1B1B1B;
+  opacity: 0.75;
+  margin-bottom: 8px;
+}
+
+/* Separadores */
 .article-body hr {
   border: none;
   height: 1px;
@@ -356,17 +503,19 @@ body {
   margin: 40px 0;
 }
 
+
 /* =========================
-   ESTILOS EXTRAS PARA POESIA CENTRALIZADA
+   POESIA CENTRALIZADA
 ========================= */
 .article-body blockquote.poetry {
-  font-style: normal !important;
-  text-align: center !important;
-  padding: 32px 24px !important;
-  background: rgba(254,199,36,0.06) !important;
-  border: 1px solid rgba(254,199,36,0.12) !important;
-  border-radius: 8px !important;
+  font-style: normal;
+  text-align: center;
+  padding: 32px 24px;
+  background: rgba(254,199,36,0.06);
+  border: 1px solid rgba(254,199,36,0.12);
+  border-radius: 8px;
 }
+
 
 /* =========================
    AUTOR E NAVEGAÇÃO
@@ -380,9 +529,27 @@ body {
   border-top: 1px solid rgba(27,27,27,0.08);
 }
 
-.article-author-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-.article-author strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-.article-author p { font-size: 13px; color: #1B1B1B; opacity: 0.5; margin: 0; }
+.article-author-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.article-author strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.article-author p {
+  font-size: 13px;
+  color: #1B1B1B;
+  opacity: 0.5;
+  margin: 0;
+}
 
 .article-nav {
   display: flex;
@@ -394,8 +561,19 @@ body {
   gap: 12px;
 }
 
-.article-nav-link { font-size: 13px; color: #1B1B1B; text-decoration: none; opacity: 0.45; transition: opacity 0.2s; letter-spacing: 0.04em; }
-.article-nav-link:hover { opacity: 1; }
+.article-nav-link {
+  font-size: 13px;
+  color: #1B1B1B;
+  text-decoration: none;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+  letter-spacing: 0.04em;
+}
+
+.article-nav-link:hover {
+  opacity: 1;
+}
+
 .article-nav-center {
   font-size: 12px;
   font-weight: 600;
@@ -409,57 +587,103 @@ body {
   transition: all 0.2s;
   white-space: nowrap;
 }
-.article-nav-center:hover { background: #1B1B1B; color: #fff; }
+
+.article-nav-center:hover {
+  background: #1B1B1B;
+  color: #fff;
+}
+
 
 /* =========================
    MOBILE / RESPONSIVIDADE
 ========================= */
 @media (max-width: 768px) {
-  .blog-hero { padding: 100px 20px 48px; }
-  .blog-hero h1 { font-size: 36px; }
+  .blog-hero {
+    padding: 100px 20px 48px;
+  }
 
-  .bento-grid { grid-template-columns: 1fr; gap: 12px; }
-  .bento-large, .bento-medium, .bento-small { grid-column: span 1; grid-row: span 1; }
-  .bento-large .bento-img-wrap { height: 200px; }
-  .bento-medium .bento-img-wrap { height: 160px; }
-  .bento-large h2 { font-size: 17px; }
+  .blog-hero h1 {
+    font-size: 36px;
+  }
 
-  .article-main { padding: 40px 20px 60px; }
-  .article-header { margin: -40px -20px 32px; padding: 80px 20px 36px; }
-  .article-header h1 { font-size: 24px; }
-  .article-cover { margin: 0 -20px; }
-  .article-cover img { height: 220px; }
-  .article-figure { margin: 24px -20px; }
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 
-  .article-body h2 { font-size: 18px; margin: 36px 0 16px; }
-  .article-body h3 { font-size: 16px; margin: 32px 0 12px; }
-  .article-body p { font-size: 15px; line-height: 1.75; }
-  .article-body .article-lead { font-size: 17px !important; }
-  .article-body blockquote { font-size: 16px; padding: 8px 0 8px 20px !important; }
+  .bento-large,
+  .bento-medium,
+  .bento-small {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
 
-  .article-nav { flex-direction: column; text-align: center; gap: 16px; }
-}
-/* Parágrafos dinâmicos */
-.article-body p {
-  font-size: 16px;
-  line-height: 1.6; /* Diminuído ligeiramente para dar mais ritmo */
-  color: #1B1B1B;
-  opacity: 0.75;
-  margin-bottom: 12px; /* Reduzido de 24px para 12px para aproximar os versos */
-  letter-spacing: 0.01em;
-}
+  .bento-large .bento-img-wrap {
+    height: 200px;
+  }
 
-/* Ajuste para parágrafos sequenciais (versos de poesia) */
-.article-body p + p {
-  margin-top: 0px; /* Remove qualquer espaço extra acumulado no topo */
-}
+  .bento-medium .bento-img-wrap {
+    height: 160px;
+  }
 
-/* Parágrafo de introdução (Lead) - Só aplica se você usar explicitamente a classe no HTML */
-.article-body .article-lead {
-  font-size: 20px !important;
-  font-weight: 300 !important;
-  line-height: 1.7 !important;
-  color: #1B1B1B !important;
-  opacity: 1 !important;
-  margin-bottom: 32px !important;
+  .bento-large h2 {
+    font-size: 17px;
+  }
+
+  .article-main {
+    padding: 40px 20px 60px;
+  }
+
+  .article-header {
+    margin: -40px -20px 32px;
+    padding: 80px 20px 36px;
+  }
+
+  .article-header h1 {
+    font-size: 24px;
+  }
+
+  .article-cover {
+    margin: 0 -20px;
+  }
+
+  .article-cover img {
+    height: 220px;
+  }
+
+  .article-figure {
+    margin: 24px -20px;
+  }
+
+  .article-body h2 {
+    font-size: 18px;
+    margin: 36px 0 16px;
+  }
+
+  .article-body h3 {
+    font-size: 16px;
+    margin: 32px 0 12px;
+  }
+
+  .article-body p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .article-body .article-lead,
+  .article-body p:first-of-type {
+    font-size: 17px;
+  }
+
+  .article-body blockquote {
+    font-size: 16px;
+    padding: 8px 0 8px 20px;
+  }
+
+  .article-nav {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
 }

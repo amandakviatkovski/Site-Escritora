@@ -6,7 +6,6 @@ body {
   color: #1B1B1B;
 }
 
-
 /* =========================
    BLOG — estilos extras
    Importa o style.css base
@@ -28,7 +27,6 @@ body {
   opacity: 1 !important;
   font-weight: 600 !important;
 }
-
 
 /* =========================
    HERO DO BLOG
@@ -61,7 +59,6 @@ body {
   opacity: 0.5;
   line-height: 1.7;
 }
-
 
 /* =========================
    FILTROS
@@ -106,7 +103,6 @@ body {
   border-color: #1B1B1B;
 }
 
-
 /* =========================
    BENTO GRID
 ========================= */
@@ -124,22 +120,9 @@ body {
   gap: 16px;
 }
 
-/* card GRANDE — ocupa 2 colunas e 2 linhas */
-.bento-large {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-/* card MÉDIO — 1 coluna, altura normal */
-.bento-medium {
-  grid-column: span 1;
-}
-
-/* card PEQUENO — sem imagem, só texto */
-.bento-small {
-  grid-column: span 1;
-  background: #F2F2F2;
-}
+.bento-large { grid-column: span 2; grid-row: span 2; }
+.bento-medium { grid-column: span 1; }
+.bento-small { grid-column: span 1; background: #F2F2F2; }
 
 .bento-card {
   border-radius: 14px;
@@ -162,12 +145,7 @@ body {
   color: inherit;
 }
 
-.bento-img-wrap {
-  width: 100%;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
+.bento-img-wrap { width: 100%; overflow: hidden; flex-shrink: 0; }
 .bento-large .bento-img-wrap { height: 280px; }
 .bento-medium .bento-img-wrap { height: 160px; }
 
@@ -178,18 +156,8 @@ body {
   transition: transform 0.4s ease;
 }
 
-.bento-card:hover .bento-img-wrap img {
-  transform: scale(1.04);
-}
-
-.bento-content {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-
+.bento-card:hover .bento-img-wrap img { transform: scale(1.04); }
+.bento-content { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .bento-large .bento-content { padding: 24px; gap: 12px; }
 
 .bento-cat {
@@ -212,35 +180,13 @@ body {
   letter-spacing: 0.01em;
 }
 
-.bento-large h2 {
-  font-size: 20px;
-}
-
-.bento-excerpt {
-  font-size: 13px;
-  color: #1B1B1B;
-  opacity: 0.55;
-  line-height: 1.6;
-}
-
-.bento-meta {
-  display: flex;
-  gap: 6px;
-  font-size: 11px;
-  color: #1B1B1B;
-  opacity: 0.35;
-  margin-top: auto;
-  padding-top: 8px;
-}
-
-.bento-small .bento-content {
-  justify-content: space-between;
-  min-height: 130px;
-}
-
+.bento-large h2 { font-size: 20px; }
+.bento-excerpt { font-size: 13px; color: #1B1B1B; opacity: 0.55; line-height: 1.6; }
+.bento-meta { display: flex; gap: 6px; font-size: 11px; color: #1B1B1B; opacity: 0.35; margin-top: auto; padding-top: 8px; }
+.bento-small .bento-content { justify-content: space-between; min-height: 130px; }
 
 /* =========================
-   ARTIGO — página interna
+   ARTIGO — PÁGINA INTERNA (ESTILOS RUSTICOS E DINÂMICOS)
 ========================= */
 .article-main {
   max-width: 700px;
@@ -291,7 +237,7 @@ body {
   flex-wrap: wrap;
 }
 
-/* capa do artigo */
+/* Capas e figuras */
 .article-cover {
   margin: 0 -24px 48px;
   max-width: calc(700px + 48px);
@@ -302,58 +248,12 @@ body {
   height: 400px;
   object-fit: cover;
   display: block;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-/* corpo */
-.article-body {
-  padding-top: 48px;
-}
-
-.article-lead {
-  font-size: 20px !important;
-  font-weight: 300 !important;
-  line-height: 1.7 !important;
-  color: #1B1B1B !important;
-  opacity: 1 !important;
-  margin-bottom: 8px;
-}
-
-.article-body p {
-  font-size: 16px;
-  line-height: 1.85;
-  color: #1B1B1B;
-  opacity: 0.75;
-  margin-bottom: 24px;
-}
-
-.article-body h2 {
-  font-size: 22px;
-  font-weight: 600;
-  color: #1B1B1B;
-  margin: 40px 0 16px;
-  letter-spacing: 0.01em;
-}
-
-.article-body blockquote {
-  border-left: 3px solid #FEC724;
-  padding: 4px 0 4px 24px;
-  margin: 32px 0;
-  font-size: 18px;
-  font-style: italic;
-  font-weight: 300;
-  color: #1B1B1B;
-  line-height: 1.7;
-}
-
-.article-figure {
-  margin: 32px -24px;
-}
-
-.article-figure img {
-  width: 100%;
-  border-radius: 10px;
-}
-
+.article-figure { margin: 32px -24px; }
+.article-figure img { width: 100%; border-radius: 8px; }
 .article-figure figcaption {
   text-align: center;
   font-size: 12px;
@@ -363,7 +263,114 @@ body {
   padding: 0 24px;
 }
 
-/* assinatura */
+/* =========================
+   ELEMENTOS DO CORPO DO TEXTO (MARKDOWN RENDERIZADO)
+========================= */
+.article-body {
+  padding-top: 32px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Parágrafos dinâmicos */
+.article-body p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #1B1B1B;
+  opacity: 0.75;
+  margin-bottom: 24px;
+  letter-spacing: 0.01em;
+}
+
+/* Parágrafo de introdução (Lead) */
+.article-body .article-lead,
+.article-body p:first-of-type {
+  font-size: 20px !important;
+  font-weight: 300 !important;
+  line-height: 1.7 !important;
+  color: #1B1B1B !important;
+  opacity: 1 !important;
+  margin-bottom: 32px !important;
+}
+
+/* Cabeçalhos internos do texto */
+.article-body h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1B1B1B;
+  margin: 48px 0 20px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.article-body h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1B1B1B;
+  margin: 40px 0 16px;
+  letter-spacing: 0.01em;
+}
+
+/* Citações e Poemas Padrão */
+.article-body blockquote {
+  border-left: 4px solid #FEC724 !important;
+  padding: 8px 0 8px 28px !important;
+  margin: 40px 0 !important;
+  font-size: 18px !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+  color: #1B1B1B !important;
+  line-height: 1.7 !important;
+  background: rgba(254,199,36,0.04) !important;
+  border-radius: 0 8px 8px 0 !important;
+}
+
+.article-body blockquote br {
+  display: block;
+  content: "";
+  margin: 8px 0;
+}
+
+/* Formatação fina de texto */
+.article-body strong { font-weight: 700; color: #1B1B1B; }
+.article-body em { font-style: italic; color: #1B1B1B; }
+
+/* Links nos textos */
+.article-body a {
+  color: #A23B34;
+  text-decoration: underline;
+  transition: opacity 0.2s;
+}
+.article-body a:hover { opacity: 0.8; }
+
+/* Listas geradas por Markdown */
+.article-body ul, .article-body ol { margin: 24px 0; padding-left: 28px; }
+.article-body ul { list-style-type: disc; }
+.article-body ol { list-style-type: decimal; }
+.article-body li { margin-bottom: 12px; font-size: 16px; line-height: 1.85; color: #1B1B1B; opacity: 0.75; }
+
+/* Elementos de quebra */
+.article-body hr {
+  border: none;
+  height: 1px;
+  background: rgba(27,27,27,0.1);
+  margin: 40px 0;
+}
+
+/* =========================
+   ESTILOS EXTRAS PARA POESIA CENTRALIZADA
+========================= */
+.article-body blockquote.poetry {
+  font-style: normal !important;
+  text-align: center !important;
+  padding: 32px 24px !important;
+  background: rgba(254,199,36,0.06) !important;
+  border: 1px solid rgba(254,199,36,0.12) !important;
+  border-radius: 8px !important;
+}
+
+/* =========================
+   AUTOR E NAVEGAÇÃO
+========================= */
 .article-author {
   display: flex;
   align-items: center;
@@ -373,29 +380,10 @@ body {
   border-top: 1px solid rgba(27,27,27,0.08);
 }
 
-.article-author-photo {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
+.article-author-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.article-author strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.article-author p { font-size: 13px; color: #1B1B1B; opacity: 0.5; margin: 0; }
 
-.article-author strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.article-author p {
-  font-size: 13px;
-  color: #1B1B1B;
-  opacity: 0.5;
-  margin: 0;
-}
-
-/* nav entre artigos */
 .article-nav {
   display: flex;
   justify-content: space-between;
@@ -406,17 +394,8 @@ body {
   gap: 12px;
 }
 
-.article-nav-link {
-  font-size: 13px;
-  color: #1B1B1B;
-  text-decoration: none;
-  opacity: 0.45;
-  transition: opacity 0.2s;
-  letter-spacing: 0.04em;
-}
-
+.article-nav-link { font-size: 13px; color: #1B1B1B; text-decoration: none; opacity: 0.45; transition: opacity 0.2s; letter-spacing: 0.04em; }
 .article-nav-link:hover { opacity: 1; }
-
 .article-nav-center {
   font-size: 12px;
   font-weight: 600;
@@ -430,33 +409,17 @@ body {
   transition: all 0.2s;
   white-space: nowrap;
 }
-
-.article-nav-center:hover {
-  background: #1B1B1B;
-  color: #fff;
-}
-
+.article-nav-center:hover { background: #1B1B1B; color: #fff; }
 
 /* =========================
-   MOBILE
+   MOBILE / RESPONSIVIDADE
 ========================= */
 @media (max-width: 768px) {
-
   .blog-hero { padding: 100px 20px 48px; }
   .blog-hero h1 { font-size: 36px; }
 
-  .bento-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .bento-large,
-  .bento-medium,
-  .bento-small {
-    grid-column: span 1;
-    grid-row: span 1;
-  }
-
+  .bento-grid { grid-template-columns: 1fr; gap: 12px; }
+  .bento-large, .bento-medium, .bento-small { grid-column: span 1; grid-row: span 1; }
   .bento-large .bento-img-wrap { height: 200px; }
   .bento-medium .bento-img-wrap { height: 160px; }
   .bento-large h2 { font-size: 17px; }
@@ -468,48 +431,35 @@ body {
   .article-cover img { height: 220px; }
   .article-figure { margin: 24px -20px; }
 
-  .article-nav {
-    flex-direction: column;
-    text-align: center;
-    gap: 16px;
-  }
-}
-/* Arredonda levemente os cantos de todas as imagens do artigo */
-.article-cover img, 
-.article-body img,
-.article-figure img {
-    border-radius: 8px; /* "8px" garante um visual moderno e levemente arredondado */
-    overflow: hidden;
-}
-/* =========================
-   ESTILOS EXTRAS PARA POESIA
-========================= */
+  .article-body h2 { font-size: 18px; margin: 36px 0 16px; }
+  .article-body h3 { font-size: 16px; margin: 32px 0 12px; }
+  .article-body p { font-size: 15px; line-height: 1.75; }
+  .article-body .article-lead { font-size: 17px !important; }
+  .article-body blockquote { font-size: 16px; padding: 8px 0 8px 20px !important; }
 
-/* Se você quer dar um estilo especial para blocos de poesia */
-.article-body blockquote.poetry {
-  font-style: normal;
-  text-align: center;
-  padding: 32px 24px;
-  background: rgba(254,199,36,0.06);
-  border: 1px solid rgba(254,199,36,0.12);
-  border-radius: 8px;
+  .article-nav { flex-direction: column; text-align: center; gap: 16px; }
+}
+/* Parágrafos dinâmicos */
+.article-body p {
+  font-size: 16px;
+  line-height: 1.6; /* Diminuído ligeiramente para dar mais ritmo */
+  color: #1B1B1B;
+  opacity: 0.75;
+  margin-bottom: 12px; /* Reduzido de 24px para 12px para aproximar os versos */
+  letter-spacing: 0.01em;
 }
 
-/* =========================
-   COMPATIBILIDADE COM MARKDOWN RENDERIZADO
-========================= */
-
-/* Garante que elementos gerados via innerHTML têm o CSS certo */
-.article-body > * {
-  position: relative;
-}
-
-/* Se houver divs dentro do artigo */
-.article-body div {
-  margin: 24px 0;
-}
-
-/* Espaçamento consistente entre parágrafos sequenciais */
+/* Ajuste para parágrafos sequenciais (versos de poesia) */
 .article-body p + p {
-  margin-top: 16px;
+  margin-top: 0px; /* Remove qualquer espaço extra acumulado no topo */
+}
+
+/* Parágrafo de introdução (Lead) - Só aplica se você usar explicitamente a classe no HTML */
+.article-body .article-lead {
+  font-size: 20px !important;
+  font-weight: 300 !important;
+  line-height: 1.7 !important;
+  color: #1B1B1B !important;
+  opacity: 1 !important;
+  margin-bottom: 32px !important;
 }

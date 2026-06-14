@@ -21,3 +21,9 @@
         → quando você adiciona um artigo ali, ele aparece no blog
         mas pelo jeito isso nao funcionou. 
         tem que ver a questão das tags no blog. e também o seo.
+
+##PRA VER VIZ ARTIGO BLOG
+    http://127.0.0.1:5500/post.html?p=poema-para-sentir-1
+
+##PROX PASSO
+    fazer o css do blog funcionar no post do blog

@@ -1,46 +1,170 @@
 [
   {
-    "titulo": "Poema para sentir",
-    "categoria": "poesia",
-    "resumo": "Uma leitura breve, sensível e intensa.",
-    "data": "12 jun 2026",
-    "tempo": "1 min de leitura",
-    "link": "artigos/1-poema para sentir.html",
-    "imagem": "fotos/blog/artigo1.jpg",
-    "destaque": true
+    "slug": "poesia-do-amanhecer",
+    "title": "Poesia do Amanhecer",
+    "excerpt": "Um mergulho profundo nas primeiras luzes do dia, onde a palavra encontra o silêncio.",
+    "categoria": "Poesia",
+    "data": "18 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1495152245272-64f1e4f4fb61?w=800",
+    "leitura": "5 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Poetisa",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
   },
   {
-    "titulo": "Poema para sentir II",
-    "categoria": "poesia",
-    "resumo": "Mais um texto para atravessar com calma.",
-    "data": "12 jun 2026",
-    "tempo": "1 min de leitura",
-    "link": "artigos/2-poema para sentir.html",
-    "imagem": "fotos/blog/artigo2.jpg"
+    "slug": "reflexoes-sobre-tempo",
+    "title": "Reflexões Sobre o Tempo",
+    "excerpt": "Como o tempo molda nossas vidas e como podemos aprender a conviver com sua inevitabilidade.",
+    "categoria": "Vida",
+    "data": "16 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
+    "leitura": "7 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Escritora",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
   },
   {
-    "titulo": "Artigo 3",
-    "categoria": "poesia",
-    "resumo": "Texto publicado no blog.",
-    "data": "12 jun 2026",
-    "tempo": "1 min de leitura",
-    "link": "artigos/3-.html",
-    "imagem": "fotos/blog/artigo3.jpg"
+    "slug": "como-comecou-escrita",
+    "title": "Como Começou Minha Jornada na Escrita",
+    "excerpt": "Uma históa pessoal sobre os primeiros passos na escrita e como encontrei minha voz através das palavras.",
+    "categoria": "Escrita",
+    "data": "14 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1483389127117-b6a2102724ae?w=800",
+    "leitura": "6 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Autora",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
   },
   {
-    "titulo": "Artigo 4",
-    "categoria": "poesia",
-    "resumo": "Texto publicado no blog.",
-    "data": "12 jun 2026",
-    "tempo": "1 min de leitura",
-    "link": "artigos/4-.html"
+    "slug": "os-melhores-livros-2024",
+    "title": "Os Melhores Livros que Li em 2024",
+    "excerpt": "Uma curadoria das leituras mais impactantes do ano, que transformaram meu jeito de ver a literatura.",
+    "categoria": "Leituras",
+    "data": "12 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1507842217343-583f7270bfba?w=800",
+    "leitura": "8 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Crítica Literária",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
   },
   {
-    "titulo": "Artigo 5",
-    "categoria": "poesia",
-    "resumo": "Texto publicado no blog.",
-    "data": "12 jun 2026",
-    "tempo": "1 min de leitura",
-    "link": "artigos/1-poema para sentir.html"
+    "slug": "versos-da-alma",
+    "title": "Versos da Alma",
+    "excerpt": "Uma coleção de poesias que exploram os sentimentos mais profundos do ser humano.",
+    "categoria": "Poesia",
+    "data": "10 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1507842217343-583f7270bfba?w=800",
+    "leitura": "4 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Poetisa",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
+  },
+  {
+    "slug": "dicas-escrita-criativa",
+    "title": "Dicas de Escrita Criativa",
+    "excerpt": "Técnicas práticas para desbloqueio criativo e desenvolvimento da sua escrita pessoal.",
+    "categoria": "Escrita",
+    "data": "8 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=800",
+    "leitura": "6 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Mentora de Escrita",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
+  },
+  {
+    "slug": "o-poder-das-palavras",
+    "title": "O Poder das Palavras",
+    "excerpt": "Como as palavras moldam nossa realidade e definem quem somos como seres pensantes.",
+    "categoria": "Vida",
+    "data": "6 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800",
+    "leitura": "5 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Filósofa",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
+  },
+  {
+    "slug": "leitura-transformadora",
+    "title": "Leitura: Uma Forma de Transformação",
+    "excerpt": "Como a leitura nos leva a lugares desconhecidos e nos permite ser outras pessoas.",
+    "categoria": "Leituras",
+    "data": "4 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1507842217343-583f7270bfba?w=800",
+    "leitura": "7 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Bibliófila",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
+  },
+  {
+    "slug": "noites-insones",
+    "title": "Noites Insones com Café",
+    "excerpt": "Reflexões sobre aquelas noites onde a solidão, o café e a escrita se tornam companhia.",
+    "categoria": "Poesia",
+    "data": "2 de Junho, 2026",
+    "capa": "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=800",
+    "leitura": "3 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Poetisa",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
+  },
+  {
+    "slug": "escrita-terapeutica",
+    "title": "Escrita Como Terapia",
+    "excerpt": "Descobrindo como a escrita pode ser uma ferramenta poderosa para cura e autoconhecimento.",
+    "categoria": "Escrita",
+    "data": "31 de Maio, 2026",
+    "capa": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800",
+    "leitura": "6 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Terapeuta de Palavras",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
+  },
+  {
+    "slug": "encontrando-sentido",
+    "title": "Encontrando Sentido nas Pequenas Coisas",
+    "excerpt": "A vida não está apenas nos grandes momentos, mas na beleza das coisas simples.",
+    "categoria": "Vida",
+    "data": "29 de Maio, 2026",
+    "capa": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
+    "leitura": "5 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Filósofa",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
+  },
+  {
+    "slug": "autores-que-marcaram",
+    "title": "Autores Que Marcaram Minha Vida",
+    "excerpt": "Homenagem aos escritores que moldaram meu pensamento e inspiraram minha escrita.",
+    "categoria": "Leituras",
+    "data": "27 de Maio, 2026",
+    "capa": "https://images.unsplash.com/photo-1507842217343-583f7270bfba?w=800",
+    "leitura": "9 min de leitura",
+    "autor": {
+      "nome": "Amanda Kviatkovski",
+      "cargo": "Crítica Literária",
+      "foto": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+    }
   }
 ]

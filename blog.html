@@ -39,17 +39,31 @@
 
 <div class="blog-filters">
   <div class="blog-filters-inner">
-    <button class="filter-btn active" data-cat="todos">Todos</button>
-    <button class="filter-btn" data-cat="poesia">Poesia</button>
-    <button class="filter-btn" data-cat="vida">Vida</button>
-    <button class="filter-btn" data-cat="leituras">Leituras</button>
-    <button class="filter-btn" data-cat="escrita">Escrita</button>
+    <div class="filters-buttons">
+      <button class="filter-btn active" data-cat="todos">Todos</button>
+      <button class="filter-btn" data-cat="poesia">Poesia</button>
+      <button class="filter-btn" data-cat="vida">Vida</button>
+      <button class="filter-btn" data-cat="leituras">Leituras</button>
+      <button class="filter-btn" data-cat="escrita">Escrita</button>
+    </div>
+    
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <input type="text" id="search-input" class="search-input" placeholder="Pesquisar posts...">
+    </div>
   </div>
 </div>
 
 <div class="blog-grid-section">
   <div class="bento-grid" id="blog-list">
     <!-- Os posts vão aparecer aqui -->
+  </div>
+  
+  <div class="load-more-container">
+    <button class="load-more-btn" id="load-more-btn">Ver mais artigos</button>
   </div>
 </div>
 
@@ -93,59 +107,40 @@
   navbar.classList.add("navbar-light");
 
   const blogList = document.getElementById("blog-list");
+  const loadMoreBtn = document.getElementById("load-more-btn");
+  const searchInput = document.getElementById("search-input");
+  
+  let allPosts = [];
+  let filteredPosts = [];
+  let postsPerPage = 6;
+  let currentIndex = 0;
+  let currentFilter = "todos";
+  let currentSearch = "";
 
   async function carregarBlog() {
     try {
       console.log("🔄 Carregando posts...");
       
-      // Carrega o arquivo posts.json que foi gerado
       const response = await fetch("/posts.json");
       
       if (!response.ok) {
         throw new Error("Arquivo posts.json não encontrado");
       }
 
-      const posts = await response.json();
-      console.log(`✅ ${posts.length} posts encontrados`);
+      allPosts = await response.json();
+      console.log(`✅ ${allPosts.length} posts encontrados`);
 
-      blogList.innerHTML = "";
-
-      if (posts.length === 0) {
+      if (allPosts.length === 0) {
         blogList.innerHTML = "<p class='no-posts'>Nenhum artigo publicado ainda.</p>";
         return;
       }
 
-      // Cria um card para cada post
-      posts.forEach((post, index) => {
-        // Define o tamanho do card (primeira card grande, resto normal)
-        const tamanho = index === 0 ? "bento-large" : "bento-medium";
-        
-        const card = document.createElement("article");
-        card.className = `bento-card ${tamanho}`;
-        card.setAttribute("data-cat", post.categoria.toLowerCase());
-
-        const imagemHTML = post.capa 
-          ? `<div class="bento-img-wrap"><img src="${post.capa}" alt="${post.title}" loading="lazy"></div>`
-          : `<div class="bento-img-wrap" style="background: linear-gradient(135deg, #FEC724 0%, #A23B34 100%);"></div>`;
-
-        card.innerHTML = `
-          <a href="post.html?p=${post.slug}" class="bento-link">
-            ${imagemHTML}
-            <div class="bento-content">
-              <span class="bento-cat">${post.categoria}</span>
-              <h2>${post.title}</h2>
-              <p class="bento-excerpt">${post.excerpt}</p>
-              <div class="bento-meta">
-                <span>${post.leitura}</span>
-              </div>
-            </div>
-          </a>
-        `;
-
-        blogList.appendChild(card);
-      });
-
+      filteredPosts = [...allPosts];
+      currentIndex = 0;
+      renderizarPosts();
+      atualizarBotaoVerMais();
       inicializarFiltros();
+      inicializarBusca();
       console.log("🎉 Blog carregado!");
 
     } catch (erro) {
@@ -159,27 +154,115 @@
     }
   }
 
-  // Filtro de categorias
+  function renderizarPosts() {
+    const postsAMostrar = filteredPosts.slice(0, currentIndex + postsPerPage);
+    
+    blogList.innerHTML = "";
+
+    if (postsAMostrar.length === 0) {
+      blogList.innerHTML = "<p class='no-posts' style='grid-column: 1/-1;'>Nenhum artigo encontrado.</p>";
+      return;
+    }
+
+    postsAMostrar.forEach((post, index) => {
+      const card = document.createElement("article");
+      
+      // Primeiro card é grande (2 colunas)
+      if (index === 0) {
+        card.className = "bento-card bento-featured";
+      } else {
+        card.className = "bento-card bento-regular";
+      }
+      
+      card.setAttribute("data-cat", post.categoria.toLowerCase());
+      card.setAttribute("data-search", (post.title + " " + post.excerpt).toLowerCase());
+
+      const imagemHTML = post.capa 
+        ? `<div class="bento-img-wrap"><img src="${post.capa}" alt="${post.title}" loading="lazy"></div>`
+        : `<div class="bento-img-wrap" style="background: linear-gradient(135deg, #FEC724 0%, #A23B34 100%);"></div>`;
+
+      const autorHTML = post.autor
+        ? `
+          <div class="bento-author">
+            ${post.autor.foto ? `<img src="${post.autor.foto}" alt="${post.autor.nome}" class="bento-author-photo">` : `<div class="bento-author-placeholder"></div>`}
+            <div class="bento-author-info">
+              <span class="bento-author-name">${post.autor.nome}</span>
+              <span class="bento-author-role">${post.autor.cargo || 'Escritor'}</span>
+            </div>
+          </div>
+        `
+        : '';
+
+      card.innerHTML = `
+        <a href="post.html?p=${post.slug}" class="bento-link">
+          ${imagemHTML}
+          <div class="bento-content">
+            <span class="bento-date">${post.data || 'Data não informada'}</span>
+            <h2>${post.title}</h2>
+            <p class="bento-excerpt">${post.excerpt}</p>
+            ${autorHTML}
+          </div>
+        </a>
+      `;
+
+      blogList.appendChild(card);
+    });
+  }
+
+  function atualizarBotaoVerMais() {
+    if (currentIndex + postsPerPage >= filteredPosts.length) {
+      loadMoreBtn.style.display = "none";
+    } else {
+      loadMoreBtn.style.display = "block";
+    }
+  }
+
+  loadMoreBtn.addEventListener("click", () => {
+    currentIndex += postsPerPage;
+    renderizarPosts();
+    atualizarBotaoVerMais();
+    
+    // Scroll suave para os novos posts
+    setTimeout(() => {
+      const novosCards = document.querySelectorAll(".bento-card");
+      if (novosCards.length > postsPerPage) {
+        novosCards[postsPerPage].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 100);
+  });
+
   function inicializarFiltros() {
     const filterBtns = document.querySelectorAll(".filter-btn");
     filterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        const cards = document.querySelectorAll(".bento-card");
         filterBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
 
-        const cat = btn.dataset.cat;
-        cards.forEach(card => {
-          if (cat === "todos" || card.getAttribute("data-cat") === cat) {
-            card.style.display = "";
-            setTimeout(() => card.style.opacity = "1", 10);
-          } else {
-            card.style.opacity = "0";
-            setTimeout(() => card.style.display = "none", 200);
-          }
-        });
+        currentFilter = btn.dataset.cat;
+        currentIndex = 0;
+        aplicarFiltros();
       });
     });
+  }
+
+  function inicializarBusca() {
+    searchInput.addEventListener("input", (e) => {
+      currentSearch = e.target.value.toLowerCase();
+      currentIndex = 0;
+      aplicarFiltros();
+    });
+  }
+
+  function aplicarFiltros() {
+    filteredPosts = allPosts.filter(post => {
+      const categoryMatch = currentFilter === "todos" || post.categoria.toLowerCase() === currentFilter;
+      const searchMatch = post.title.toLowerCase().includes(currentSearch) || 
+                         post.excerpt.toLowerCase().includes(currentSearch);
+      return categoryMatch && searchMatch;
+    });
+
+    renderizarPosts();
+    atualizarBotaoVerMais();
   }
 
   carregarBlog();

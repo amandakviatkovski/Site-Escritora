@@ -16,7 +16,18 @@ collections:
       - { label: "Data", name: "date", widget: "datetime" }
       - { label: "Categoria", name: "categoria", widget: "select",
           options: ["Poesia", "Vida", "Leituras", "Escrita"] }
-      - { label: "Tempo de leitura", name: "leitura", widget: "string", hint: "Ex: 4 min de leitura" }
+      - { label: "Resumo/Excerpt", name: "excerpt", widget: "text", hint: "Texto curto que aparece na listagem (50-150 caracteres)" }
+      - { label: "Tempo de leitura", name: "leitura", widget: "string", default: "5 min de leitura", hint: "Ex: 4 min de leitura" }
       - { label: "Imagem de capa", name: "capa", widget: "image", required: false }
-      - { label: "Resumo", name: "excerpt", widget: "text" }
+      
+      # Seção de Autor
+      - label: "Informações do Autor"
+        name: "autor"
+        widget: "object"
+        collapsed: true
+        fields:
+          - { label: "Nome do Autor", name: "nome", widget: "string", default: "Amanda Kviatkovski" }
+          - { label: "Cargo/Função", name: "cargo", widget: "string", default: "Escritora", hint: "Ex: Poetisa, Autora, etc" }
+          - { label: "Foto do Autor", name: "foto", widget: "image", required: false, hint: "Foto pequena do autor para aparecer nos cards (aprox 100x100px)" }
+      
       - { label: "Conteúdo", name: "body", widget: "markdown" }

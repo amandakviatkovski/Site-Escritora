@@ -167,12 +167,8 @@
     postsAMostrar.forEach((post, index) => {
       const card = document.createElement("article");
 
-      // Primeiro card é grande (2 colunas)
-      if (index === 0) {
-        card.className = "bento-card bento-featured";
-      } else {
-        card.className = "bento-card bento-regular";
-      }
+      // Todos os cards no mesmo tamanho (sem destaque)
+      card.className = "bento-card bento-regular";
 
       card.setAttribute("data-cat", post.categoria.toLowerCase());
       card.setAttribute("data-search", (post.title + " " + post.excerpt).toLowerCase());

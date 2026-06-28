@@ -2,7 +2,7 @@
 title: Madrugada de Insônia
 date: 2026-06-14T03:45:00.000Z
 categoria: Poesia
-excerpt: Uma reflexão sobre as noites mal dormidas e o que elas nos ensinam
+excerpt: Uma reflexão sobre as noites mal dormidas e o que elas nos ensinam.
 leitura: 2 min de leitura
 capa: /fotos/blog/7a7646c2ec6f0f14526d4f131efb3497.jpg
 autor:

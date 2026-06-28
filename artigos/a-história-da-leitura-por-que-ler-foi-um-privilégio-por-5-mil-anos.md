@@ -6,8 +6,6 @@ leitura: 6 minutos
 capa: /fotos/blog/gemini_generated_image_m8f4y7m8f4y7m8f4.png
 excerpt: Entenda como a leitura evoluiu e por que ela mudou a história da humanidade.
 ---
-<iframe width="560" height="315" src="https://www.youtube.com/embed/9D-TmjwfaOE?si=PDkVbzSsIpo3SXtN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
 Você está aqui, agora, lendo este texto. Provavelmente pelo celular ou computador, depois de já ter passado por um monte de conteúdo nas redes sociais. Talvez você nem lembre de tudo que consumiu hoje. É muita coisa, né?
 
 Mas eu quero te mostrar uma coisa: a capacidade que você tem de pegar um livro e ler é uma das conquistas mais radicais da história da humanidade. E a maioria das pessoas nunca parou para entender isso. Quando você entender, eu garanto que vai enxergar a leitura de um jeito completamente diferente.
@@ -21,6 +19,8 @@ Eles pegavam um pedaço de argila úmido — literalmente barro — e pressionav
 A literatura mais antiga do mundo, a **Epopeia de Gilgamés**, foi escrita em tabuletas de argila sumérias. O poema conta a história de um rei que tinha medo da morte e saiu em busca da imortalidade. Cinco mil anos atrás, os seres humanos já refletiam sobre temas como medo, perda e o sentido da vida.
 
 Mas quem lia esses textos? Quem escrevia? Apenas uma classe específica de pessoas chamadas escribas. Eles passavam anos estudando em uma escola chamada *edubba* para dominar centenas de símbolos. Saber ler era um privilégio reservado a uma pequena parcela da população.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/9D-TmjwfaOE?si=PDkVbzSsIpo3SXtN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Milênios de exclusão
 

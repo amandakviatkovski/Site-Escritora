@@ -18,10 +18,10 @@
 
     <nav id="menu">
       <a href="index.html">Início</a>
-      <a href="#comecar">Por onde começar</a>
-      <a href="#livros">Livros</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#faq">FAQ</a>
+      <a href="index.html#comecar">Por onde começar</a>
+      <a href="index.html#livros">Livros</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#faq">FAQ</a>
       <a href="blog.html">Blog</a>
       <a href="newsletter.html">Newsletter</a>
     </nav>
@@ -46,7 +46,7 @@
       <button class="filter-btn" data-cat="leituras">Leituras</button>
       <button class="filter-btn" data-cat="escrita">Escrita</button>
     </div>
-    
+
     <div class="search-box">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"></circle>
@@ -61,7 +61,7 @@
   <div class="bento-grid" id="blog-list">
     <!-- Os posts vão aparecer aqui -->
   </div>
-  
+
   <div class="load-more-container">
     <button class="load-more-btn" id="load-more-btn">Ver mais artigos</button>
   </div>
@@ -109,7 +109,7 @@
   const blogList = document.getElementById("blog-list");
   const loadMoreBtn = document.getElementById("load-more-btn");
   const searchInput = document.getElementById("search-input");
-  
+
   let allPosts = [];
   let filteredPosts = [];
   let postsPerPage = 6;
@@ -120,9 +120,9 @@
   async function carregarBlog() {
     try {
       console.log("🔄 Carregando posts...");
-      
+
       const response = await fetch("/posts.json");
-      
+
       if (!response.ok) {
         throw new Error("Arquivo posts.json não encontrado");
       }
@@ -156,7 +156,7 @@
 
   function renderizarPosts() {
     const postsAMostrar = filteredPosts.slice(0, currentIndex + postsPerPage);
-    
+
     blogList.innerHTML = "";
 
     if (postsAMostrar.length === 0) {
@@ -166,18 +166,18 @@
 
     postsAMostrar.forEach((post, index) => {
       const card = document.createElement("article");
-      
+
       // Primeiro card é grande (2 colunas)
       if (index === 0) {
         card.className = "bento-card bento-featured";
       } else {
         card.className = "bento-card bento-regular";
       }
-      
+
       card.setAttribute("data-cat", post.categoria.toLowerCase());
       card.setAttribute("data-search", (post.title + " " + post.excerpt).toLowerCase());
 
-      const imagemHTML = post.capa 
+      const imagemHTML = post.capa
         ? `<div class="bento-img-wrap"><img src="${post.capa}" alt="${post.title}" loading="lazy"></div>`
         : `<div class="bento-img-wrap" style="background: linear-gradient(135deg, #FEC724 0%, #A23B34 100%);"></div>`;
 
@@ -194,7 +194,7 @@
         : '';
 
       card.innerHTML = `
-        <a href="post.html?p=${post.slug}" class="bento-link">
+        <a href="artigos/${post.slug}.html" class="bento-link">
           ${imagemHTML}
           <div class="bento-content">
             <span class="bento-date">${post.data || 'Data não informada'}</span>
@@ -221,8 +221,7 @@
     currentIndex += postsPerPage;
     renderizarPosts();
     atualizarBotaoVerMais();
-    
-    // Scroll suave para os novos posts
+
     setTimeout(() => {
       const novosCards = document.querySelectorAll(".bento-card");
       if (novosCards.length > postsPerPage) {
@@ -256,7 +255,7 @@
   function aplicarFiltros() {
     filteredPosts = allPosts.filter(post => {
       const categoryMatch = currentFilter === "todos" || post.categoria.toLowerCase() === currentFilter;
-      const searchMatch = post.title.toLowerCase().includes(currentSearch) || 
+      const searchMatch = post.title.toLowerCase().includes(currentSearch) ||
                          post.excerpt.toLowerCase().includes(currentSearch);
       return categoryMatch && searchMatch;
     });

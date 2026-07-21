@@ -348,7 +348,7 @@ body {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FEC724 0%, #A23B34 100%);
+  background: linear-gradient(135deg, #1c1500 0%, #A23B34 100%);
   flex-shrink: 0;
 }
 
@@ -620,7 +620,7 @@ body {
 
 /* Blockquotes — MESMO TAMANHO dos parágrafos */
 .article-body blockquote {
-  border-left: 4px solid #FEC724;
+  border-left: 4px solid #2d2201;
   padding: 8px 0 8px 28px;
   margin: 40px 0;
   background: rgba(254,199,36,0.04);

@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquivo Manuskrito</title>
+<meta name="description" content="Pensar com profundidade voltou a ser um ato raro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+* {
+  font-family: 'Montserrat', sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#09090B;
+color:#fff;
+overflow-x:hidden;
+}
+
+.container{
+width:min(1200px,92%);
+margin:auto;
+}
+
+
+/* ---------------- NAVBAR ---------------- */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 0;
+z-index:999;
+transition:.35s;
+background: rgba(9, 9, 11, 0.55);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo img{
+height:42px;
+}
+
+nav ul{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:#d8d8d8;
+font-size:.95rem;
+transition:.3s;
+}
+
+nav a:hover{
+color:#ffffff;
+}
+
+.nav-btn{
+padding:14px 28px;
+background:#6D3CF5;
+border-radius:999px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.35s;
+}
+
+.nav-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 30px rgba(109,60,245,.35);
+}
+
+.nav-buttons{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.nav-btn-outline{
+padding:14px 28px;
+background:transparent;
+border:1px solid #ffffff;
+border-radius:999px;
+text-decoration:none;
+color:#ffffff;
+font-weight:600;
+transition:.35s;
+}
+
+.nav-btn-outline:hover{
+background:rgba(255,255,255,.08);
+transform:translateY(-3px);
+}
+
+/* ---------------- MENU HAMBÚRGUER (mobile) ---------------- */
+
+.menu-toggle{
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:5px;
+width:44px;
+height:44px;
+background:transparent;
+border:1px solid rgba(255,255,255,.15);
+border-radius:12px;
+cursor:pointer;
+z-index:1001;
+}
+
+.menu-toggle span{
+display:block;
+width:22px;
+height:2px;
+background:#fff;
+border-radius:2px;
+transition:.3s;
+}
+
+.menu-toggle.active span:nth-child(1){
+transform:translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2){
+opacity:0;
+}
+
+.menu-toggle.active span:nth-child(3){
+transform:translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu{
+position:fixed;
+top:0;
+right:0;
+width:min(320px,80%);
+height:100vh;
+background:#0d0d10;
+border-left:1px solid rgba(255,255,255,.08);
+padding:110px 36px 40px;
+display:flex;
+flex-direction:column;
+gap:8px;
+transform:translateX(100%);
+transition:transform .4s ease;
+z-index:1000;
+overflow-y:auto;
+}
+
+.mobile-menu.active{
+transform:translateX(0);
+}
+
+.mobile-menu a{
+text-decoration:none;
+color:#e6e6e6;
+font-size:1.1rem;
+padding:16px 0;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.mobile-menu .nav-btn,
+.mobile-menu .nav-btn-outline{
+margin-top:18px;
+text-align:center;
+}
+
+.menu-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+opacity:0;
+pointer-events:none;
+transition:.35s;
+z-index:998;
+}
+
+.menu-overlay.active{
+opacity:1;
+pointer-events:auto;
+}
+
+body.menu-open{
+overflow:hidden;
+}
+
+/* ---------------- HERO ---------------- */
+
+.hero{
+min-height:92vh;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
+padding:150px 0 90px;
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1fr;
+text-align:center;
+gap:40px;
+}
+
+.hero-glow{
+position:absolute;
+width:700px;
+height:700px;
+background:#6D3CF5;
+filter:blur(220px);
+opacity:.16;
+right:-250px;
+top:-120px;
+pointer-events:none;
+}
+
+.eyebrow{
+display:inline-block;
+padding:8px 16px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08);
+border-radius:999px;
+margin-bottom:26px;
+font-size:.85rem;
+letter-spacing:.04em;
+}
+
+.hero-text{
+text-align:center;
+max-width:920px;
+margin:0 auto;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.hero h1{
+font-size:3.8rem;
+line-height:1.15;
+font-family:'Montserrat',sans-serif;
+font-weight:700;
+margin-bottom:38px;
+}
+
+.hero h1 span{
+color:#8C63FF;
+}
+
+.hero-buttons{
+display:flex;
+gap:18px;
+}
+
+.btn-primary{
+background:#6D3CF5;
+padding:18px 34px;
+border-radius:999px;
+text-decoration:none;
+font-weight:600;
+color:white;
+transition:.35s;
+}
+
+.btn-primary:hover{
+transform:translateY(-4px);
+box-shadow:0 14px 35px rgba(109,60,245,.4);
+}
+
+.btn-secondary{
+padding:18px 34px;
+border-radius:999px;
+border:1px solid rgba(255,255,255,.15);
+text-decoration:none;
+color:white;
+transition:.35s;
+}
+
+.btn-secondary:hover{
+background:rgba(255,255,255,.05);
+}
+
+/* ---------------- RESPONSIVO ---------------- */
+
+@media(max-width:980px){
+
+nav{
+display:none;
+}
+
+.menu-toggle{
+display:flex;
+}
+
+.hero-grid{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero h1{
+font-size:2.8rem;
+}
+
+.hero-buttons{
+justify-content:center;
+flex-wrap:wrap;
+}
+
+}
+
+@media(max-width:600px){
+
+.nav-buttons .nav-btn{
+display:none;
+}
+
+.hero{
+padding:120px 0 70px;
+}
+
+.hero h1{
+font-size:2.2rem;
+}
+
+.btn-primary,
+.btn-secondary{
+padding:16px 26px;
+font-size:.95rem;
+}
+
+}
+/* ===========================
+PROBLEM
+=========================== */
+
+.problem{
+padding:120px 0;
+position:relative;
+}
+
+.section-header{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-header span{
+color:#8C63FF;
+font-weight:600;
+letter-spacing:.08em;
+text-transform:uppercase;
+font-size:.85rem;
+}
+
+.section-header h2{
+font-size:3rem;
+font-weight:700;
+margin-top:18px;
+line-height:1.25;
+max-width:1000px;
+margin-inline:auto;
+}
+
+.problem-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+margin-bottom:70px;
+}
+
+.problem-card{
+padding:42px;
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.06);
+border-radius:28px;
+transition:.4s;
+backdrop-filter:blur(12px);
+}
+
+.problem-card:hover{
+transform:translateY(-8px);
+border-color:#7C4DFF;
+box-shadow:0 20px 45px rgba(124,77,255,.12);
+}
+
+.number{
+font-size:4rem;
+color:#6D3CF5;
+margin-bottom:25px;
+opacity:.8;
+}
+
+.problem-card h3{
+font-size:1.4rem;
+margin-bottom:18px;
+}
+
+.problem-card p{
+color:#BBBBBB;
+line-height:1.9;
+}
+
+.manifesto{
+max-width:900px;
+margin:auto;
+text-align:center;
+padding-top:55px;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+.manifesto h3{
+font-size:2.2rem;
+margin-bottom:26px;
+line-height:1.3;
+}
+
+.manifesto p{
+font-size:1.1rem;
+line-height:1.9;
+color:#C7C7C7;
+}
+
+@media(max-width:980px){
+
+.problem{
+padding:90px 0;
+}
+
+.section-header h2{
+font-size:2.2rem;
+}
+
+.problem-grid{
+grid-template-columns:1fr;
+}
+
+.manifesto h3{
+font-size:1.9rem;
+}
+
+}
+
+@media(max-width:600px){
+
+.problem{
+padding:70px 0;
+}
+
+.section-header{
+margin-bottom:50px;
+}
+
+.section-header h2{
+font-size:1.7rem;
+}
+
+.problem-card{
+padding:32px;
+}
+
+.manifesto h3{
+font-size:1.5rem;
+}
+
+.manifesto p{
+font-size:1rem;
+}
+
+}
+/* ===========================
+TRANSFORMAÇÃO
+=========================== */
+
+.transformation{
+padding:120px 0;
+position:relative;
+}
+
+.transformation-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:24px;
+margin-top:60px;
+}
+
+.transformation-item{
+display:flex;
+align-items:flex-start;
+gap:20px;
+padding:32px;
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.06);
+border-radius:24px;
+transition:.35s;
+}
+
+.transformation-item:hover{
+transform:translateY(-6px);
+border-color:#6D3CF5;
+box-shadow:0 20px 45px rgba(109,60,245,.12);
+}
+
+.transformation-item .check{
+width:34px;
+height:34px;
+flex-shrink:0;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:rgba(109,60,245,.15);
+color:#8C63FF;
+font-weight:700;
+}
+
+.transformation-item p{
+font-size:1.05rem;
+line-height:1.7;
+color:#D6D6D6;
+}
+
+@media(max-width:980px){
+
+.transformation{
+padding:90px 0;
+}
+
+.transformation-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.transformation{
+padding:70px 0;
+}
+
+.transformation-item{
+padding:24px;
+gap:16px;
+}
+
+.transformation-item p{
+font-size:.98rem;
+}
+
+}
+/* ===========================
+ABOUT
+=========================== */
+
+.about{
+padding:120px 0;
+position:relative;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:80px;
+align-items:center;
+}
+
+.section-tag{
+display:inline-block;
+padding:8px 18px;
+background:rgba(109,60,245,.12);
+color:#9C7CFF;
+border-radius:999px;
+margin-bottom:28px;
+font-size:.85rem;
+font-weight:600;
+}
+
+.about h2{
+font-size:3rem;
+line-height:1.2;
+margin-bottom:32px;
+}
+
+.about h2 span{
+display:block;
+color:#8C63FF;
+}
+
+.about p{
+font-size:1.1rem;
+line-height:1.9;
+color:#C7C7C7;
+margin-bottom:22px;
+}
+
+.about blockquote{
+margin-top:45px;
+padding-left:25px;
+border-left:4px solid #6D3CF5;
+font-size:1.6rem;
+line-height:1.5;
+}
+
+.about-right{
+display:flex;
+flex-direction:column;
+gap:26px;
+}
+
+.meaning-card{
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.08);
+padding:38px;
+border-radius:28px;
+backdrop-filter:blur(12px);
+transition:.35s;
+}
+
+.meaning-card:hover{
+transform:translateY(-8px);
+border-color:#6D3CF5;
+box-shadow:0 25px 60px rgba(109,60,245,.12);
+}
+
+.meaning-card h3{
+font-size:1.8rem;
+margin-bottom:18px;
+}
+
+.meaning-card p{
+margin-bottom:16px;
+line-height:1.85;
+}
+
+.meaning-card p:last-child{
+margin-bottom:0;
+}
+
+@media(max-width:980px){
+
+.about{
+padding:90px 0;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+gap:55px;
+}
+
+.about h2{
+font-size:2.3rem;
+}
+
+}
+
+@media(max-width:600px){
+
+.about{
+padding:70px 0;
+}
+
+.about h2{
+font-size:1.8rem;
+}
+
+.about blockquote{
+font-size:1.25rem;
+}
+
+.meaning-card{
+padding:26px;
+}
+
+.meaning-card h3{
+font-size:1.5rem;
+}
+
+}
+/* ===========================
+FEATURES
+=========================== */
+
+.features{
+padding:120px 0;
+}
+
+.features-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+margin-top:60px;
+}
+
+.feature-card{
+padding:40px;
+border-radius:28px;
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.08);
+transition:.35s;
+backdrop-filter:blur(12px);
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+border-color:#6D3CF5;
+box-shadow:0 25px 60px rgba(109,60,245,.12);
+}
+
+.icon{
+width:64px;
+height:64px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1.8rem;
+border-radius:18px;
+background:rgba(109,60,245,.12);
+margin-bottom:24px;
+}
+
+.feature-card h3{
+font-size:1.3rem;
+margin-bottom:16px;
+}
+
+.feature-card p{
+line-height:1.85;
+color:#BEBEBE;
+}
+
+@media(max-width:980px){
+
+.features{
+padding:90px 0;
+}
+
+.features-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.features{
+padding:70px 0;
+}
+
+.feature-card{
+padding:28px;
+}
+
+.icon{
+width:54px;
+height:54px;
+font-size:1.5rem;
+margin-bottom:18px;
+}
+
+.feature-card h3{
+font-size:1.15rem;
+}
+
+}
+
+/* ===========================
+WHO
+=========================== */
+
+.who{
+padding:120px 0;
+}
+
+.who-box{
+margin-top:60px;
+max-width:900px;
+margin-inline:auto;
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.08);
+border-radius:32px;
+padding:55px;
+backdrop-filter:blur(12px);
+}
+
+.who-item{
+display:flex;
+align-items:flex-start;
+gap:22px;
+padding:20px 0;
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.who-item:last-child{
+border:none;
+}
+
+.who-item span{
+width:36px;
+height:36px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+background:#6D3CF5;
+font-weight:700;
+flex-shrink:0;
+}
+
+.who-item p{
+font-size:1.05rem;
+line-height:1.75;
+color:#D2D2D2;
+}
+
+@media(max-width:980px){
+
+.who{
+padding:90px 0;
+}
+
+.who-box{
+padding:32px;
+}
+
+}
+
+@media(max-width:600px){
+
+.who{
+padding:70px 0;
+}
+
+.who-box{
+padding:22px;
+border-radius:24px;
+}
+
+.who-item{
+gap:16px;
+padding:16px 0;
+}
+
+.who-item p{
+font-size:.96rem;
+}
+
+}
+/* ===========================
+GUIDE
+=========================== */
+
+.guide{
+padding:130px 0;
+position:relative;
+}
+
+.guide-grid{
+display:grid;
+grid-template-columns:460px 1fr;
+gap:80px;
+align-items:center;
+}
+
+.guide-photo{
+position:relative;
+}
+
+.guide-photo::before{
+content:"";
+position:absolute;
+width:350px;
+height:350px;
+background:#6D3CF5;
+filter:blur(170px);
+opacity:.18;
+left:-80px;
+bottom:-40px;
+z-index:-1;
+}
+
+.guide-photo img{
+width:100%;
+display:block;
+border-radius:32px;
+box-shadow:0 40px 80px rgba(0,0,0,.45);
+}
+
+.guide-content h2{
+font-size:3rem;
+margin:20px 0 30px;
+line-height:1.15;
+}
+
+.guide-content h2 span{
+display:block;
+color:#8C63FF;
+}
+
+.guide-content p{
+font-size:1.05rem;
+line-height:1.85;
+color:#C8C8C8;
+margin-bottom:22px;
+}
+
+.guide-credentials{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin:8px 0 28px;
+}
+
+.guide-credentials span{
+padding:10px 18px;
+border-radius:999px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+font-size:.9rem;
+color:#D6D6D6;
+}
+
+.guide-links{
+display:flex;
+gap:18px;
+margin-top:26px;
+flex-wrap:wrap;
+}
+
+.guide-links a{
+flex:1;
+text-align:center;
+}
+
+.guide-stats{
+display:flex;
+gap:22px;
+margin-top:42px;
+}
+
+.stat{
+flex:1;
+padding:30px;
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.08);
+border-radius:24px;
+text-align:center;
+transition:.35s;
+}
+
+.stat:hover{
+transform:translateY(-8px);
+border-color:#6D3CF5;
+}
+
+.stat h3{
+font-size:2.2rem;
+color:#8C63FF;
+margin-bottom:8px;
+}
+
+.stat span{
+color:#BEBEBE;
+line-height:1.6;
+}
+
+@media(max-width:980px){
+
+.guide{
+padding:90px 0;
+}
+
+.guide-grid{
+grid-template-columns:1fr;
+gap:45px;
+}
+
+.guide-content h2{
+font-size:2.3rem;
+}
+
+.guide-stats{
+flex-direction:column;
+}
+
+}
+
+@media(max-width:600px){
+
+.guide{
+padding:70px 0;
+}
+
+.guide-content h2{
+font-size:1.9rem;
+}
+
+.guide-links{
+flex-direction:column;
+}
+
+.guide-links a{
+flex:none;
+}
+
+.stat{
+padding:24px;
+}
+
+.stat h3{
+font-size:1.8rem;
+}
+
+}
+
+/* ===========================
+VIDEO
+=========================== */
+
+.video-section{
+padding:120px 0;
+}
+
+.video-wrapper{
+max-width:1100px;
+margin:55px auto 0;
+position:relative;
+width:100%;
+aspect-ratio:16/9;
+border-radius:24px;
+overflow:hidden;
+box-shadow:0 30px 80px rgba(0,0,0,.45);
+border:1px solid rgba(255,255,255,.08);
+background:#000;
+}
+
+.video-wrapper iframe{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+border:0;
+display:block;
+}
+
+@media(max-width:980px){
+
+.video-section{
+padding:90px 0;
+}
+
+}
+
+@media(max-width:600px){
+
+.video-section{
+padding:70px 0;
+}
+
+.video-wrapper{
+margin-top:35px;
+border-radius:16px;
+}
+
+}
+/* ===========================
+PRICING
+=========================== */
+
+.pricing{
+padding:130px 0;
+position:relative;
+overflow:hidden;
+}
+
+.pricing-glow{
+position:absolute;
+width:700px;
+height:700px;
+background:#6D3CF5;
+filter:blur(220px);
+opacity:.12;
+left:50%;
+transform:translateX(-50%);
+top:180px;
+}
+
+.pricing-benefits{
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+margin:55px 0;
+}
+
+.benefit{
+padding:12px 20px;
+border-radius:999px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+font-size:.95rem;
+}
+
+.pricing-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:36px;
+margin-top:20px;
+}
+
+.price-card{
+padding:50px;
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.08);
+border-radius:32px;
+transition:.35s;
+backdrop-filter:blur(12px);
+position:relative;
+}
+
+.price-card:hover{
+transform:translateY(-8px);
+border-color:#6D3CF5;
+}
+
+.featured{
+border:2px solid #6D3CF5;
+box-shadow:0 30px 80px rgba(109,60,245,.15);
+}
+
+.badge{
+position:absolute;
+top:-16px;
+left:40px;
+padding:8px 18px;
+background:#6D3CF5;
+border-radius:999px;
+font-size:.85rem;
+font-weight:600;
+}
+
+.price-card h3{
+font-size:1.8rem;
+margin-bottom:30px;
+}
+
+.price{
+display:flex;
+align-items:flex-end;
+gap:8px;
+margin-bottom:10px;
+}
+
+.currency{
+font-size:1.5rem;
+}
+
+.value{
+font-size:3.6rem;
+font-weight:700;
+line-height:1;
+}
+
+.month{
+font-size:1rem;
+color:#BEBEBE;
+margin-bottom:8px;
+}
+
+.price-detail{
+font-size:.95rem;
+color:#9C9C9C;
+margin-bottom:14px;
+}
+
+.price-savings{
+display:inline-block;
+font-size:.9rem;
+font-weight:600;
+color:#8C63FF;
+background:rgba(109,60,245,.12);
+padding:8px 14px;
+border-radius:999px;
+margin-bottom:22px;
+}
+
+.price-card p{
+color:#BEBEBE;
+margin-bottom:30px;
+line-height:1.8;
+}
+
+.btn-price{
+display:block;
+text-align:center;
+padding:18px;
+background:#6D3CF5;
+border-radius:999px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.35s;
+}
+
+.btn-price:hover{
+transform:translateY(-4px);
+box-shadow:0 20px 40px rgba(109,60,245,.35);
+}
+
+.btn-outline{
+display:block;
+text-align:center;
+padding:18px;
+border-radius:999px;
+border:1px solid rgba(255,255,255,.15);
+text-decoration:none;
+color:white;
+transition:.35s;
+}
+
+.btn-outline:hover{
+background:rgba(255,255,255,.05);
+}
+
+.security{
+margin-top:50px;
+text-align:center;
+color:#AFAFAF;
+font-size:.95rem;
+}
+
+@media(max-width:980px){
+
+.pricing{
+padding:90px 0;
+}
+
+.pricing-grid{
+grid-template-columns:1fr;
+}
+
+.price-card{
+padding:38px;
+}
+
+.value{
+font-size:2.8rem;
+}
+
+}
+
+@media(max-width:600px){
+
+.pricing{
+padding:70px 0;
+}
+
+.pricing-benefits{
+margin:38px 0;
+gap:12px;
+}
+
+.benefit{
+padding:10px 16px;
+font-size:.85rem;
+}
+
+.price-card{
+padding:26px;
+}
+
+.value{
+font-size:2.4rem;
+}
+
+.security{
+font-size:.85rem;
+}
+
+}
+/* ===========================
+FAQ
+=========================== */
+
+.faq{
+padding:130px 0;
+}
+
+.faq-container{
+max-width:900px;
+margin:55px auto 0;
+}
+
+.faq-item{
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.faq-question{
+width:100%;
+padding:26px 0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:none;
+border:none;
+color:white;
+font-size:1.1rem;
+cursor:pointer;
+font-family:inherit;
+text-align:left;
+gap:20px;
+}
+
+.faq-question span{
+font-size:2rem;
+color:#8C63FF;
+flex-shrink:0;
+transition:.3s;
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+transition:.4s ease;
+line-height:1.9;
+color:#BDBDBD;
+padding:0;
+}
+
+.faq-item.active .faq-answer{
+max-height:300px;
+padding-bottom:26px;
+}
+
+.faq-item.active .faq-question span{
+transform:rotate(45deg);
+}
+h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+}
+
+h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+}
+
+@media(max-width:980px){
+
+.faq{
+padding:90px 0;
+}
+
+}
+
+@media(max-width:600px){
+
+.faq{
+padding:70px 0;
+}
+
+.faq-container{
+margin-top:35px;
+}
+
+.faq-question{
+padding:20px 0;
+font-size:1rem;
+gap:12px;
+}
+
+.faq-question span{
+font-size:1.6rem;
+}
+
+}
+</style>    
+
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="container nav-container">
+
+<a href="#" class="logo">
+<img src="img/ArquivoManuskrito.png" alt="Arquivo Manuskrito">
+</a>
+
+<nav>
+
+<ul>
+
+<li><a href="#sobre">O Arquivo</a></li>
+
+<li><a href="#conteudo">Conteúdo</a></li>
+
+<li><a href="#guia">Amanda</a></li>
+
+<li><a href="#planos">Planos</a></li>
+
+<li><a href="#faq">FAQ</a></li>
+
+</ul>
+
+</nav>
+
+<div class="nav-buttons">
+
+<a href="https://members.kiwify.com/?club=21f8e73a-82e8-4b76-9a47-06c4f3ac0569" target="_blank" class="nav-btn">
+Já sou aluno
+</a>
+
+<a href="#planos" class="nav-btn-outline">
+Assinar AMK
+</a>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+<span></span>
+<span></span>
+<span></span>
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<nav class="mobile-menu" id="mobileMenu">
+
+<a href="#sobre">O Arquivo</a>
+<a href="#conteudo">Conteúdo</a>
+<a href="#guia">Amanda</a>
+<a href="#planos">Planos</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://members.kiwify.com/?club=21f8e73a-82e8-4b76-9a47-06c4f3ac0569" target="_blank" class="nav-btn">
+Já sou aluno
+</a>
+
+<a href="#planos" class="nav-btn-outline">
+Assinar AMK
+</a>
+
+</nav>
+
+
+<section class="hero">
+
+<div class="hero-glow"></div>
+
+<div class="container hero-grid">
+
+<div class="hero-text">
+
+<span class="eyebrow">
+Comunidade exclusiva
+</span>
+
+<h1>
+Um <span>lugar</span> para quem quer ler melhor, entender ideias complexas e construir opiniões próprias.
+</h1>
+
+<div class="hero-buttons">
+
+<a href="#planos" class="btn-primary">
+Entrar para a comunidade
+</a>
+
+<a href="#sobre" class="btn-secondary">
+Conhecer o Arquivo
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="problem" id="sobre">
+
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span>O mundo mudou.</span>
+
+            <h2>
+                Ficamos conectados o tempo inteiro. Mas nunca foi tão fácil consumir informação sem realmente pensar sobre ela.
+            </h2>
+
+        </div>
+
+        <div class="problem-grid">
+
+            <div class="problem-card">
+
+                <div class="number">01</div>
+
+                <h3>Consumimos.</h3>
+
+                <p>
+
+                    Nunca tivemos tanto acesso ao conhecimento.
+                    Ainda assim, passamos cada vez menos tempo refletindo
+                    sobre aquilo que lemos.
+
+                </p>
+
+            </div>
+
+            <div class="problem-card">
+
+                <div class="number">02</div>
+
+                <h3>Repetimos.</h3>
+
+                <p>
+
+                    Algoritmos escolhem o que vemos.
+                    Pessoas repetem opiniões.
+                    Delegamos cada vez mais tarefas do pensamento a algoritmos e inteligências artificiais.
+
+                </p>
+
+            </div>
+
+            <div class="problem-card">
+
+                <div class="number">03</div>
+
+                <h3>Esquecemos.</h3>
+
+                <p>
+
+                    Pensar exige silêncio.
+                    Exige leitura.
+                    Exige tempo.
+                    E quase ninguém tem mais isso.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="manifesto">
+
+            <h3>
+
+                O Arquivo Manuskrito nasceu justamente para ir na direção contrária.
+
+            </h3>
+
+            <p>
+
+                Um lugar onde livros ainda são discutidos.
+                Onde ideias amadurecem.
+                Onde perguntas importam mais do que respostas prontas.
+                Onde ser nerdola e intelectual é f#da demais.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+O QUE MUDA NA SUA VIDA
+========================= -->
+
+<section class="transformation">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span>A transformação</span>
+
+            <h2>
+                O que muda na sua vida
+                depois que você entra.
+            </h2>
+
+        </div>
+
+        <div class="transformation-grid">
+
+            <div class="transformation-item">
+                <span class="check">✓</span>
+                <p>Você começa a lembrar melhor do que lê.</p>
+            </div>
+
+            <div class="transformation-item">
+                <span class="check">✓</span>
+                <p>Desenvolve mais repertório intelectual.</p>
+            </div>
+
+            <div class="transformation-item">
+                <span class="check">✓</span>
+                <p>Entende melhor a origem das ideias.</p>
+            </div>
+
+            <div class="transformation-item">
+                <span class="check">✓</span>
+                <p>Consegue construir argumentos próprios.</p>
+            </div>
+
+            <div class="transformation-item">
+                <span class="check">✓</span>
+                <p>Encontra pessoas interessadas nos mesmos assuntos.</p>
+            </div>
+
+            <div class="transformation-item">
+                <span class="check">✓</span>
+                <p>Transforma a leitura em uma prática mais profunda.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+O QUE ACONTECE QUANDO VOCÊ ENTRA
+========================= -->
+
+<section class="features">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span>Mais que só aulas gravadas</span>
+
+            <h2>
+                Tipo de conteúdos que você vai encontrar no Arquivo Manuskrito
+            </h2>
+
+        </div>
+
+        <div class="features-grid">
+
+            <article class="feature-card">
+
+                <div class="icon">📚</div>
+
+                <h3>Conteúdo para estudar</h3>
+
+                <p>
+
+                    Aulas, ensaios e materiais sobre leitura, livros,
+                    ciência, escrita e comportamento humano.
+
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="icon">🧠</div>
+
+                <h3>Um lugar para pensar</h3>
+
+                <p>
+
+                    Debates e discussões para desenvolver
+                    suas próprias ideias. Sem superficialidade.
+
+                </p>
+
+            </article>
+
+             <article class="feature-card">
+
+                <div class="icon">🗂️</div>
+
+                <h3>Um acervo que cresce</h3>
+
+                <p>
+
+                    Todo novo conteúdo permanece disponível
+                    para você consultar sempre que desejar.
+
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="icon">💬</div>
+
+                <h3>Pessoas como você</h3>
+
+                <p>
+
+                    Uma comunidade para conversar sobre assuntos que
+                    normalmente não cabem em conversas rápidas.
+
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="icon">☕</div>
+
+                <h3>Rituais de leitura</h3>
+
+                <p>
+
+                    Métodos para transformar a leitura
+                    em reflexão, memória e pensamento crítico.
+
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="icon">📖</div>
+
+                <h3>Curadoria literária</h3>
+
+                <p>
+
+                    Livros escolhidos cuidadosamente para ampliar seu repertório
+                    intelectual e desenvolver novas formas de enxergar o mundo.
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+PARA QUEM É
+========================= -->
+
+<section class="who">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span>Para quem é</span>
+
+            <h2>
+                Você provavelmente vai se sentir
+                em casa aqui se...
+            </h2>
+
+        </div>
+
+        <div class="who-box">
+
+            <div class="who-item">
+                <span>✓</span>
+                <p>Você sente falta de conversas inteligentes.</p>
+            </div>
+
+            <div class="who-item">
+                <span>✓</span>
+                <p>Compra mais livros do que consegue ler.</p>
+            </div>
+
+            <div class="who-item">
+                <span>✓</span>
+                <p>Marca trechos e gosta de fazer anotações.</p>
+            </div>
+
+            <div class="who-item">
+                <span>✓</span>
+                <p>Não suporta conteúdos superficiais.</p>
+            </div>
+
+            <div class="who-item">
+                <span>✓</span>
+                <p>Quer construir opiniões próprias.</p>
+            </div>
+
+            <div class="who-item">
+                <span>✓</span>
+                <p>Gosta de entender a origem das ideias.</p>
+            </div>
+
+            <div class="who-item">
+                <span>✓</span>
+                <p>Acredita que pensar ainda é uma habilidade importante.</p>
+            </div>
+
+            <div class="who-item">
+                <span>✓</span>
+                <p>Quer fazer parte de uma comunidade que valoriza profundidade.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+QUEM SERÁ SEU GUIA
+========================= -->
+
+<section class="guide" id="guia">
+
+    <div class="container guide-grid">
+
+        <div class="guide-photo">
+
+            <img src="img/amanda kviatkovski.jpg" alt="Amanda Kviatkovski">
+
+        </div>
+
+        <div class="guide-content">
+
+            <span class="section-tag">
+
+                Quem será seu guia?
+
+            </span>
+
+            <h2>
+
+                Amanda
+                <span>Kviatkovski</span>
+
+            </h2>
+
+            <p>
+
+                Eu não criei o Arquivo apenas porque gosto de livros.
+                Eu criei porque passei anos escrevendo, estudando e
+                tentando entender como as ideias moldam as pessoas.
+
+            </p>
+
+            <p>
+
+                O avanço da tecnologia trouxe benefícios extraordinários.
+                Mas também tornou muito fácil consumir opiniões prontas,
+                delegar nosso pensamento a algoritmos e parar de refletir.
+
+            </p>
+
+            <p>
+
+                Foi justamente por isso que decidi criar um lugar para quem
+                ainda gosta de ler com calma, questionar ideias,
+                construir repertório e pensar por conta própria.
+
+            </p>
+
+            <div class="guide-credentials">
+                <span>Formação em Marketing e Comunicação</span>
+                <span>Pesquisa sobre leitura, ciência e comportamento</span>
+                <span>Anos de experiência com escrita</span>
+            </div>
+
+            <div class="guide-stats">
+
+                <div class="stat">
+
+                    <h3>15</h3>
+
+                    <span>Livros publicados</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <h3>+1,5 milhão</h3>
+
+                    <span>Páginas lidas na Amazon</span>
+
+                </div>
+
+            </div>
+
+            <div class="guide-links">
+
+                <a href="https://amandakviatkovski.netlify.app/" target="_blank" class="btn-primary">
+                    Saber mais sobre Amanda
+                </a>
+
+                <a href="https://www.instagram.com/amandakviatkovski/" target="_blank" class="btn-secondary">
+                    Instagram
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+VIDEO DE AMOSTRA
+========================= -->
+
+<section class="video-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span>Dê uma olhada</span>
+
+            <h2>
+                Uma amostra do que você vai
+                encontrar na comunidade.
+            </h2>
+
+        </div>
+
+        <div class="video-wrapper">
+
+            <iframe
+            src="https://www.youtube.com/embed/kgSjkGZZh1M"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+PLANOS
+========================= -->
+
+<section class="pricing" id="planos">
+
+    <div class="pricing-glow"></div>
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span>Faça parte</span>
+
+            <h2>
+
+                Escolha como deseja entrar
+                no Arquivo Manuskrito.
+
+            </h2>
+
+        </div>
+
+        <div class="pricing-benefits">
+
+            <div class="benefit">
+                ✓ Debates com profundidade
+            </div>
+
+            <div class="benefit">
+                ✓ Conteúdo baseado em ciência
+            </div>
+
+            <div class="benefit">
+                ✓ Reflexões
+            </div>
+
+            <div class="benefit">
+                ✓ Comunidade exclusiva
+            </div>
+
+        </div>
+
+        <div class="pricing-grid">
+
+            <!-- ANUAL -->
+
+            <div class="price-card featured">
+
+                <div class="badge">
+                    Melhor custo-benefício
+                </div>
+
+                <h3>
+                    Plano anual
+                </h3>
+
+                <div class="price">
+
+                    <span class="currency">R$</span>
+
+                    <span class="value">
+                        19,90
+                    </span>
+
+                    <span class="month">
+                        /mês
+                    </span>
+
+                </div>
+
+                <div class="price-detail">
+                    R$ 238,80 cobrados uma vez por ano
+                </div>
+
+                <div class="price-savings">
+                    Economize R$ 120 por ano
+                </div>
+
+                <p>
+
+                    Recomendado para quem quer fazer parte do Arquivo
+                    durante todo o ano.
+
+                </p>
+
+                <a
+                href="https://pay.kiwify.com.br/n6YGxej"
+                target="_blank"
+                class="btn-price">
+
+                    Assinar plano anual
+
+                </a>
+
+            </div>
+
+            <!-- MENSAL -->
+
+            <div class="price-card">
+
+                <h3>
+
+                    Plano mensal
+
+                </h3>
+
+                <div class="price">
+
+                    <span class="currency">
+                        R$
+                    </span>
+
+                    <span class="value">
+                        29,90
+                    </span>
+
+                    <span class="month">
+                        /mês
+                    </span>
+
+                </div>
+
+                <div class="price-detail">
+                    Cobrado mensalmente
+                </div>
+
+                <p>
+
+                    Cancele quando quiser.
+
+                </p>
+
+                <a
+                href="https://pay.kiwify.com.br/sRD0VJl"
+                target="_blank"
+                class="btn-outline">
+
+                    Assinar plano mensal
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="security">
+
+            🔒 Pagamento seguro &nbsp;&nbsp;&nbsp;
+            • &nbsp;&nbsp;&nbsp;
+            Garantia de 7 dias
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+FAQ
+========================= -->
+
+<section class="faq" id="faq">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span>Perguntas frequentes</span>
+
+            <h2>
+                Ainda tem alguma dúvida?
+            </h2>
+
+        </div>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    Quais as formas de pagamento?
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    O pagamento pode ser feito no cartão de crédito, Pix e Boleto.
+                </div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+Posso cancelar a assinatura?
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+Nos primeiros 7 (sete) dias após a compra, você poderá cancelar a sua 
+assinatura e receber o dinheiro de volta. Após esse período, o 
+cancelamento poderá ser feito para que não ocorra a renovação mensal, 
+sem reembolso.
+                </div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    Os conteúdos ficam gravados?
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    Sim. Tudo permanece disponível dentro do Arquivo Manuskrito para consulta sempre que desejar.
+
+                </div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+Posso dividir a assinatura com outra pessoa?
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+A assinatura do Arquivo Manuskrito é individual, então outras pessoas precisam adquirir a própria assinatura caso desejem participar do nosso ambiente.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+<script>
+(function(){
+  var toggle = document.getElementById('menuToggle');
+  var menu = document.getElementById('mobileMenu');
+  var overlay = document.getElementById('menuOverlay');
+
+  function closeMenu(){
+    toggle.classList.remove('active');
+    menu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.classList.remove('menu-open');
+  }
+
+  function openMenu(){
+    toggle.classList.add('active');
+    menu.classList.add('active');
+    overlay.classList.add('active');
+    document.body.classList.add('menu-open');
+  }
+
+  toggle.addEventListener('click', function(){
+    if(menu.classList.contains('active')){
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  overlay.addEventListener('click', closeMenu);
+
+  menu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', closeMenu);
+  });
+
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 980){
+      closeMenu();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,11 +1,12 @@
 ---
-title: O que acontece no seu cérebro quando  lemos?
+title: O que acontece no cérebro quando lemos?
 date: 2026-08-03T15:03:05.185Z
 categoria: Leituras
 excerpt: Descubra como a leitura pode proteger o cérebro contra o
   envelhecimento, melhorar a saúde mental, aumentar a empatia e fortalecer sua
   capacidade de pensar profundamente.
 leitura: 5 min de leitura
+capa: /fotos/blog/786605a871000064cbb87c9593307036.jpg
 autor:
   nome: Amanda Kviatkovski
   cargo: Escritora

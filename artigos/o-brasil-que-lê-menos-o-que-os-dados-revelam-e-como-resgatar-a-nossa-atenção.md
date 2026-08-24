@@ -50,12 +50,9 @@ Mudar os retratos da leitura no Brasil começa com pequenos passos. Veja como vo
 
 A atenção sequestrada pelas telas pode ser recuperada página por página. Ao assumirmos o controle do nosso tempo, nós não apenas transformamos nossa própria realidade, mas também ajudamos a reescrever o futuro cultural do nosso país. Que tal começar a sua próxima página hoje?
 
-### O seu próximo passo para ler mais e pensar melhor
+**Comece lendo! Já escrevi mais de 15 livros de leitura leve, simples e reflexiva. Acesse:** 
 
-Recuperar a nossa atenção sequestrada pelas telas e mudar o cenário da leitura no Brasil começa com uma escolha individual. Se você sente falta de conversas profundas, gosta de grifar livros e quer construir opiniões próprias em vez de apenas aceitar o que o algoritmo entrega, você tem um lugar.
-
-![Arquivo Manuskrito - Amanda Kviatkovski](/fotos/blog/banner-topo-2.png "Arquivo Manuskrito - Amanda Kviatkovski")
-
-Conheça o Arquivo Manuskrito: uma comunidade exclusiva feita para quem ainda acredita no poder da leitura, do pensamento crítico e das grandes ideias.
-
-👉 [QUERO FAZER PARTE DO ARQUIVO MANUSKRITO](https://amandakviatkovski.netlify.app/amk/)
+* Poesias e xícaras de café https://link.amazon/B03Eo1ZHA
+* Forte como uma árvore https://link.amazon/B0bc9AhIq
+* Não corte minhas asas https://link.amazon/B0eL6c46e
+* Celeiro entre mundos https://link.amazon/B09965xTM

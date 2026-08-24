@@ -54,25 +54,14 @@ Tratar a leitura sob a perspectiva da neurociência também ajuda a entender var
 
 Na visão de Stanislas Dehaene, o livro atua como uma extensão da memória humana, permitindo o acesso direto ao pensamento de autores de diferentes épocas e culturas. A neurocientista Maryanne Wolf complementa essa ideia apontando que o objetivo final da leitura não é apenas absorver a intenção do autor, mas usar o texto como ponto de partida para a construção de ideias próprias e autônomas.
 
-### Quer ir além?
+**Bora construir seu repertório? Comece lendo! Já escrevi mais de 15 livros de leitura leve, simples e reflexiva. Acesse:**
 
-<!--StartFragment-->
+* Poesias e xícaras de café https://link.amazon/B03Eo1ZHA
+* Forte como uma árvore https://link.amazon/B0bc9AhIq
+* Não corte minhas asas https://link.amazon/B0eL6c46e
+* Celeiro entre mundos https://link.amazon/B09965xTM
 
-![arquivo manuskrito](https://amandakviatkovski.netlify.app/fotos/blog/banner-topo-2.png "arquivo manuskrito")
-
-<!--EndFragment-->
-
-Se você gosta de ler, acumular referências e construir um repertório com profundidade, o Arquivo Manuskrito é o seu lugar.
-
-O Arquivo é uma comunidade voltada para quem deseja compreender melhor os livros que lê, as ideias que encontra e as conexões entre leitura, ciência, comportamento e pensamento crítico. Um espaço feito para quem busca fugir do consumo rápido de informação e prefere analisar conceitos com rigor e calma.
-
-<!--StartFragment-->
-
-**[👉 Conheça o Arquivo Manuskrito e faça parte da comunidade.](https://amandakviatkovski.netlify.app/amk/)**
-
-<!--EndFragment-->
-
-### Referências 
+### Referências
 
 * DEHAENE, Stanislas. *Reading in the Brain: The Science and Evolution of a Human Invention*. Viking, 2009.
 * DEHAENE, Stanislas et al. The emergence of the visual word form: Longitudinal evolution of category-specific ventral visual areas during reading acquisition. *PLOS Biology*, 2018. DOI: 10.1371/journal.pbio.2004103.

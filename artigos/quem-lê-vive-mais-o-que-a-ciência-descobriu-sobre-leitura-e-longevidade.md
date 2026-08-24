@@ -123,13 +123,12 @@ Mas centenas de páginas lidas ao longo dos anos podem mudar completamente a pes
 
 ## Quer desenvolver esse hábito?
 
-![arquivo manuskrito](https://amandakviatkovski.netlify.app/fotos/blog/banner-topo-2.png "arquivo manuskrito")
+**Comece lendo! Já escrevi mais de 15 livros de leitura leve, simples e reflexiva. Acesse:** 
 
-Se você quer aprender mais sobre leitura, neurociência, comportamento e pensamento crítico, o **Arquivo Manuskrito** foi criado exatamente para isso.
-
-Toda semana publicamos aulas aprofundadas, baseadas em pesquisas científicas, para quem deseja recuperar a atenção, construir repertório e desenvolver um pensamento mais crítico em uma época dominada pela superficialidade.
-
-**[👉 Conheça o Arquivo Manuskrito e faça parte da comunidade.](https://amandakviatkovski.netlify.app/amk/)**
+* Poesias e xícaras de café https://link.amazon/B03Eo1ZHA
+* Forte como uma árvore https://link.amazon/B0bc9AhIq
+* Não corte minhas asas https://link.amazon/B0eL6c46e
+* Celeiro entre mundos https://link.amazon/B09965xTM
 
 ## [](https://amandakviatkovski.netlify.app/amk/)Referências
 

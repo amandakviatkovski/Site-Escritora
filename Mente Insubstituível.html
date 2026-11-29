@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mente Insubstituível — Leia e Pense com Profundidade na Era da IA</title>
+  <meta name="description" content="Curso prático de neurociência, psicologia e leitura analítica para construir um hábito diário de leitura, recuperar o foco e pensar com autonomia.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+  <style id="build-fontes">
+    @font-face{font-family:'Aspekta';font-style:normal;font-weight:300;font-display:swap;src:url(https://cdn.insulabuild.com/assets/font/aspekta/webfonts/Aspekta-300.woff2) format('woff2');}
+    @font-face{font-family:'Aspekta';font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.insulabuild.com/assets/font/aspekta/webfonts/Aspekta-400.woff2) format('woff2');}
+    @font-face{font-family:'Aspekta';font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.insulabuild.com/assets/font/aspekta/webfonts/Aspekta-500.woff2) format('woff2');}
+    @font-face{font-family:'Aspekta';font-style:normal;font-weight:600;font-display:swap;src:url(https://cdn.insulabuild.com/assets/font/aspekta/webfonts/Aspekta-600.woff2) format('woff2');}
+    @font-face{font-family:'Aspekta';font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.insulabuild.com/assets/font/aspekta/webfonts/Aspekta-700.woff2) format('woff2');}
+  </style>
+
+  <style>
+    :root {
+      --build-font: 'Aspekta', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --fonte-script: 'Playfair Display', Georgia, serif;
+
+      --creme: #F3F2EF;
+      --creme-card: #FAF9F6;
+      --tinta-escura: #171717;
+      --tinta-suave: #474750;
+      --branco-suave: #F5F5F7;
+      --cinza-claro: #D2D2DC;
+      --borda-clara: rgba(23, 23, 23, 0.12);
+      --borda-escura: rgba(255, 255, 255, 0.13);
+
+      --acento-violeta: #8B5CF6;
+      --acento-coral: #D96B6B;
+      --fio-sutil: linear-gradient(90deg, #8B5CF6, #22D3EE, #4ADE80, #F472B6);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: var(--build-font);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--branco-suave);
+      background: var(--tinta-escura);
+      overflow-x: clip;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    img, video, iframe { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .fonte-script {
+      font-family: var(--fonte-script);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .destaque-palavra {
+      color: #DDD6FE;
+    }
+
+    /* Navbar flutuante */
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .topbar-inner {
+      pointer-events: auto;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      padding: 8px 10px 8px 18px;
+      gap: 16px;
+      border-radius: 14px;
+      background: rgba(24, 24, 28, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .logo-barra {
+      width: 18px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--fio-sutil);
+    }
+
+    .menu-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.84rem;
+      color: #C4C4D2;
+    }
+
+    .menu-links a {
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .menu-links a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .acoes-topo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Botões retangulares com bordas arredondadas */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-family: var(--build-font);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-cta {
+      background: linear-gradient(135deg, #6D28D9 0%, #4F46E5 100%);
+      color: #fff;
+      box-shadow: 0 8px 22px -6px rgba(109, 40, 217, 0.55);
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%);
+      box-shadow: 0 12px 28px -6px rgba(124, 58, 237, 0.65);
+    }
+
+    .btn-aluno {
+      background: transparent;
+      color: #E5E5EE;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-aluno:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #fff;
+    }
+
+    .btn-suave {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-suave:hover {
+      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm { padding: 9px 15px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Capa / Hero */
+    .hero {
+      padding: 64px 0 80px;
+      background:
+        radial-gradient(ellipse 65% 55% at 85% 20%, rgba(139, 92, 246, 0.16), transparent 65%),
+        radial-gradient(ellipse 45% 45% at 15% 85%, rgba(34, 211, 238, 0.08), transparent 65%),
+        var(--tinta-escura);
+      border-bottom: 1px solid var(--borda-escura);
+    }
+
+    .hero-grade {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .selo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .selo-escuro {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--borda-escura);
+      color: var(--cinza-claro);
+    }
+
+    .selo-claro {
+      background: rgba(23, 23, 23, 0.05);
+      border: 1px solid var(--borda-clara);
+      color: var(--tinta-suave);
+    }
+
+    .hero h1 {
+      font-family: var(--build-font);
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-weight: 600;
+      color: #fff;
+      margin: 0 0 20px;
+      letter-spacing: -0.022em;
+      line-height: 1.16;
+    }
+
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--cinza-claro);
+      max-width: 620px;
+      margin: 0 0 30px;
+      line-height: 1.7;
+    }
+
+    .hero-botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-painel {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-arte-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-metricas-lista {
+      display: grid;
+      gap: 12px;
+      padding: 0 6px 6px;
+    }
+
+    .hero-metrica-linha {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-metrica-linha:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .hero-metrica-linha strong {
+      font-family: var(--fonte-script);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: #fff;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .hero-metrica-linha span {
+      font-size: 0.88rem;
+      color: var(--cinza-claro);
+      text-align: right;
+    }
+
+    /* Seções */
+    .secao-creme {
+      background: var(--creme);
+      color: var(--tinta-escura);
+      padding: 84px 0;
+    }
+
+    .secao-escura {
+      background: var(--tinta-escura);
+      color: var(--branco-suave);
+      padding: 84px 0;
+    }
+
+    .titulo-secao {
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+      font-weight: 600;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitulo-secao {
+      font-size: 1.02rem;
+      max-width: 720px;
+      margin: 0 0 42px;
+    }
+
+    .secao-creme .subtitulo-secao { color: var(--tinta-suave); }
+    .secao-escura .subtitulo-secao { color: var(--cinza-claro); }
+
+    /* Momento 1: Dor de quem quer ler mas não consegue */
+    .momento-dor-grade {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .momento-dor-texto {
+      background: var(--creme-card);
+      border: 1px solid var(--borda-clara);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: 0 8px 24px rgba(23, 23, 23, 0.04);
+    }
+
+    .momento-dor-texto p {
+      font-size: 1rem;
+      color: var(--tinta-suave);
+      margin: 0 0 18px;
+      line-height: 1.75;
+    }
+
+    .momento-dor-texto p.abertura-dor {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--tinta-escura);
+    }
+
+    .momento-dor-texto p:last-child {
+      margin-bottom: 0;
+    }
+
+    .momento-dor-midia {
+      background: var(--creme-card);
+      border: 1px solid var(--borda-clara);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(23, 23, 23, 0.04);
+    }
+
+    .momento-dor-midia img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .momento-dor-legenda {
+      padding: 14px 8px 4px;
+      font-size: 0.92rem;
+      color: var(--tinta-suave);
+      line-height: 1.55;
+    }
+
+    /* Momento 2: O que se perde enquanto não consegue ler */
+    .perdas-grade {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .perda-bloco {
+      background: #212126;
+      border: 1px solid var(--borda-escura);
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .perda-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #FCA5A5;
+      background: rgba(217, 107, 107, 0.14);
+      border: 1px solid rgba(217, 107, 107, 0.3);
+    }
+
+    .perda-bloco h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.38;
+    }
+
+    .perda-bloco p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--cinza-claro);
+      line-height: 1.65;
+    }
+
+    /* Aulas gratuitas (YouTube) */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card-video {
+      background: #212126;
+      border: 1px solid var(--borda-escura);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .video-area {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #141417;
+    }
+
+    .video-capa {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.16), transparent 65%), #18181c;
+    }
+
+    .botao-play {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .card-video:hover .botao-play {
+      transform: scale(1.06);
+      background: #6D28D9;
+      border-color: transparent;
+    }
+
+    .botao-play svg { width: 18px; height: 18px; fill: #fff; margin-left: 2px; }
+
+    .video-capa span {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cinza-claro);
+    }
+
+    .video-area iframe { width: 100%; height: 100%; border: 0; }
+
+    .video-texto { padding: 20px 22px 24px; }
+    .video-texto small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #C4B5FD;
+      margin-bottom: 6px;
+    }
+    .video-texto h3 { font-size: 1.04rem; margin: 0 0 8px; color: #fff; }
+    .video-texto p { margin: 0; font-size: 0.9rem; color: var(--cinza-claro); }
+
+    /* Capas dos módulos + Acordeão */
+    .grid-capas {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .capa-box {
+      background: var(--creme-card);
+      border: 1px solid var(--borda-clara);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .capa-box:hover, .capa-box.ativo {
+      transform: translateY(-4px);
+      border-color: #6D28D9;
+      box-shadow: 0 12px 26px rgba(109, 40, 217, 0.16);
+    }
+
+    .capa-box img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background: var(--tinta-escura);
+    }
+
+    .capa-legenda {
+      padding: 12px;
+      text-align: center;
+      border-top: 1px solid var(--borda-clara);
+    }
+
+    .capa-legenda small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tinta-suave);
+    }
+
+    .capa-legenda strong {
+      display: block;
+      font-family: var(--fonte-script);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--tinta-escura);
+      margin-top: 2px;
+    }
+
+    .lista-detalhes { display: grid; gap: 12px; }
+
+    details.modulo-detalhe {
+      background: var(--creme-card);
+      border: 1px solid var(--borda-clara);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    details.modulo-detalhe summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+    }
+
+    details.modulo-detalhe summary::-webkit-details-marker { display: none; }
+
+    .sumario-titulo {
+      font-family: var(--fonte-script);
+      font-style: italic;
+      font-size: 1.26rem;
+      font-weight: 600;
+      color: var(--tinta-escura);
+      display: block;
+    }
+
+    .sumario-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6D28D9;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .sumario-dir {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--tinta-suave);
+      flex-shrink: 0;
+    }
+
+    .seta-detalhe {
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .seta-detalhe {
+      transform: translateY(2px) rotate(225deg);
+    }
+
+    .conteudo-detalhe {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--borda-clara);
+    }
+
+    .conteudo-detalhe p {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      color: var(--tinta-suave);
+    }
+
+    .lista-aulas {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 24px;
+    }
+
+    .lista-aulas li {
+      font-size: 0.9rem;
+      color: var(--tinta-escura);
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(23, 23, 23, 0.12);
+      display: flex;
+      gap: 10px;
+    }
+
+    .lista-aulas li span {
+      font-weight: 700;
+      color: #6D28D9;
+      font-size: 0.8rem;
+      min-width: 22px;
+    }
+
+    /* Depoimentos */
+    .depoimentos-grade {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .depoimento-item {
+      background: #212126;
+      border: 1px solid var(--borda-escura);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .depoimento-item.principal {
+      grid-column: span 2;
+      background: #25252C;
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .depoimento-aspas {
+      font-family: var(--fonte-script);
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: #C4B5FD;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .depoimento-item p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--branco-suave);
+    }
+
+    .depoimento-rodape {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--borda-escura);
+      font-size: 0.85rem;
+    }
+
+    .depoimento-nome {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .depoimento-foco {
+      color: var(--cinza-claro);
+      font-size: 0.8rem;
+    }
+
+    /* Para quem é / Não é */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .caixa-fit {
+      background: var(--creme-card);
+      border: 1px solid var(--borda-clara);
+      border-radius: 16px;
+      padding: 32px;
+      color: var(--tinta-escura);
+    }
+
+    .caixa-fit.sim { border-top: 3px solid #16A34A; }
+    .caixa-fit.nao { border-top: 3px solid #D96B6B; }
+    .caixa-fit h3 { font-size: 1.2rem; margin: 0 0 16px; color: var(--tinta-escura); }
+    .caixa-fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .caixa-fit li { display: flex; gap: 10px; font-size: 0.94rem; color: var(--tinta-suave); }
+    .caixa-fit.sim li span { color: #16A34A; font-weight: 700; }
+    .caixa-fit.nao li span { color: #D96B6B; font-weight: 700; }
+
+    /* Autora */
+    .card-autora {
+      background: #212126;
+      border: 1px solid var(--borda-escura);
+      border-radius: 20px;
+      padding: 38px;
+      color: var(--branco-suave);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .foto-autora {
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      background: var(--tinta-escura);
+      border: 1px solid var(--borda-escura);
+      overflow: hidden;
+    }
+
+    .foto-autora img { width: 100%; height: 100%; object-fit: cover; }
+
+    .card-autora h3 {
+      font-family: var(--fonte-script);
+      font-style: italic;
+      font-size: 2rem;
+      margin: 0 0 12px;
+      color: #fff;
+    }
+
+    .card-autora p { color: var(--cinza-claro); margin: 0 0 12px; font-size: 0.95rem; }
+
+    .tags-autora { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tags-autora span {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--borda-escura);
+      color: #fff;
+    }
+
+    /* Oferta */
+    .card-oferta {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--creme-card);
+      border: 1px solid var(--borda-clara);
+      color: var(--tinta-escura);
+      border-radius: 20px;
+      padding: 44px 36px;
+      text-align: center;
+      box-shadow: 0 18px 46px rgba(23, 23, 23, 0.08);
+    }
+
+    .preco-riscado {
+      font-size: 1rem;
+      color: var(--tinta-suave);
+      text-decoration: line-through;
+    }
+
+    .preco-atual {
+      font-family: var(--fonte-script);
+      font-style: italic;
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: var(--tinta-escura);
+      line-height: 1.05;
+      margin: 6px 0;
+    }
+
+    .preco-parcelas {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #5B21B6;
+      margin-bottom: 26px;
+    }
+
+    .lista-oferta {
+      list-style: none;
+      max-width: 480px;
+      margin: 0 auto 28px;
+      padding: 0;
+      text-align: left;
+      display: grid;
+      gap: 10px;
+    }
+
+    .lista-oferta li { display: flex; gap: 10px; font-size: 0.94rem; color: var(--tinta-escura); }
+    .lista-oferta li span { color: #16A34A; font-weight: 700; }
+
+    .link-aluno-oferta { margin-top: 18px; font-size: 0.88rem; color: var(--tinta-suave); }
+    .link-aluno-oferta a { color: var(--tinta-escura); font-weight: 600; text-decoration: underline; }
+
+    .garantia-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--borda-clara);
+      font-size: 0.85rem;
+      color: var(--tinta-suave);
+    }
+
+    /* FAQ */
+    .lista-faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+
+    footer {
+      background: var(--tinta-escura);
+      border-top: 1px solid var(--borda-escura);
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--cinza-claro);
+    }
+
+    footer a { color: #fff; text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .menu-links { display: none; }
+      .hero-grade, .momento-dor-grade, .perdas-grade, .grid-2, .grid-3, .depoimentos-grade, .card-autora {
+        grid-template-columns: 1fr;
+      }
+      .hero-painel { max-width: 520px; }
+      .depoimento-item.principal { grid-column: span 1; }
+      .grid-capas { grid-template-columns: repeat(2, 1fr); }
+      .lista-aulas { grid-template-columns: 1fr; }
+      .foto-autora { max-width: 240px; margin: 0 auto; }
+    }
+
+    @media (max-width: 520px) {
+      .btn-aluno { display: none; }
+      .card-oferta { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPO / NAVBAR FLUTUANTE -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="logo-marca">
+        <span class="logo-barra"></span>
+        <span>Mente Insubstituível</span>
+      </a>
+
+      <nav class="menu-links" aria-label="Navegação principal">
+        <a href="#proposta">Por que trava</a>
+        <a href="#o-que-se-perde">O que se perde</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#inscricao">Inscrição</a>
+      </nav>
+
+      <div class="acoes-topo">
+        <!-- Substitua o href abaixo pelo link da sua área de membros -->
+        <a href="https://dashboard.kiwify.com.br/SEU-LINK-AREA-DE-MEMBROS" target="_blank" rel="noopener" class="btn btn-aluno btn-sm">
+          Já sou aluno
+        </a>
+        <a href="https://pay.kiwify.com.br/hS9TYkS" target="_blank" rel="noopener" class="btn btn-cta btn-sm">
+          Quero minha vaga
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CAPA / HERO -->
+  <section class="hero">
+    <div class="wrap hero-grade">
+      <div>
+        <div class="selo selo-escuro">
+          <span class="logo-barra" style="width:12px;"></span>
+          Neurociência, Psicologia e Leitura Analítica
+        </div>
+
+        <h1>
+          Aprenda a ler e pensar com <span class="fonte-script destaque-palavra">profundidade</span> na era da Inteligência Artificial
+        </h1>
+
+        <p class="lead">
+          Para quem quer ler de verdade, mas trava nas primeiras páginas, perde o foco fácil ou sente que o tempo passa e o livro não anda — um caminho prático para construir constância, reter ideias e pensar por conta própria.
+        </p>
+
+        <div class="hero-botoes">
+          <a href="https://pay.kiwify.com.br/hS9TYkS" target="_blank" rel="noopener" class="btn btn-cta">
+            Quero construir meu hábito de leitura
+          </a>
+          <a href="#aulas-gratis" class="btn btn-suave">
+            Assistir aulas gratuitas
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-painel" aria-label="Imagem e estrutura do curso">
+        <img class="hero-arte-img" src="https://i.postimg.cc/TwpFXBD3/Gemini-Generated-Image-18q14x18q14x18q1.jpg" alt="Mente Insubstituível — leitura e profundidade">
+
+        <div class="hero-metricas-lista">
+          <div class="hero-metrica-linha">
+            <strong>+100</strong>
+            <span>Alunos construindo constância na leitura</span>
+          </div>
+          <div class="hero-metrica-linha">
+            <strong>30 aulas</strong>
+            <span>Gravadas com clareza e aplicação prática</span>
+          </div>
+          <div class="hero-metrica-linha">
+            <strong>5 módulos</strong>
+            <span>Do hábito diário ao pensamento crítico</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MOMENTO 1: DOR DE QUEM QUER LER MAS NÃO CONSEGUE -->
+  <section id="proposta" class="secao-creme">
+    <div class="wrap">
+      <div class="selo selo-claro">Quando você quer ler, mas trava</div>
+      <h2 class="titulo-secao">
+        Você pega o livro com boa vontade, mas <span class="fonte-script">não consegue engrenar</span>
+      </h2>
+      <p class="subtitulo-secao">
+        A vontade existe, mas na hora de sentar e ler de verdade, o fôlego parece acabar rápido demais.
+      </p>
+
+      <div class="momento-dor-grade">
+        <div class="momento-dor-texto">
+          <p class="abertura-dor">
+            Você quer ler. Você sabe que faz bem. Mas na hora de sentar e ler de fato, parece que falta fôlego mental.
+          </p>
+          <p>
+            Você lê um parágrafo e já não lembra o que acabou de ler. Recomeça a mesma página duas ou três vezes. Em vez de descanso ou clareza, a leitura vira uma obrigação pesada que você vai empurrando para amanhã — até o livro virar culpa na estante.
+          </p>
+          <p>
+            Quando você passa horas em estímulos rápidos, cortes curtos e respostas prontas, o cérebro se acostuma a receber tudo mastigado sem esforço. Exigir leitura profunda de uma hora para a outra sem reeducar o hábito só gera cansaço e desistência.
+          </p>
+        </div>
+
+        <div class="momento-dor-midia">
+          <img src="https://i.postimg.cc/m2QqRYtV/mente-insubstituivel-(5).jpg" alt="Você pega o livro com boa vontade, mas não consegue engrenar">
+          <div class="momento-dor-legenda">
+            Você pega o livro com boa vontade, mas não consegue engrenar — reeducar o hábito pede método, não cobrança vazia.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENTO 2: O QUE SE PERDE ENQUANTO NÃO CONSEGUE LER -->
+  <section id="o-que-se-perde" class="secao-escura">
+    <div class="wrap">
+      <div class="selo selo-escuro">O custo de adiar</div>
+      <h2 class="titulo-secao">
+        O que você perde enquanto <span class="fonte-script destaque-palavra">não consegue ler</span>
+      </h2>
+      <p class="subtitulo-secao">
+        Cada mês parado cobra um preço silencioso que não aparece na hora:
+      </p>
+
+      <div class="perdas-grade">
+        <article class="perda-bloco">
+          <span class="perda-badge">01</span>
+          <div>
+            <h3>Você perde tempo de vida em distrações que não constroem nada</h3>
+            <p>As horas que parecem curtas não somem: elas vão para telas e conteúdos esquecíveis no lugar de uma formação que fica com você anos depois.</p>
+          </div>
+        </article>
+
+        <article class="perda-bloco">
+          <span class="perda-badge">02</span>
+          <div>
+            <h3>Você perde repertório real e profundidade na própria fala</h3>
+            <p>Sem leitura contínua e atenta, você fica preso ao senso comum e a frases prontas — sem base própria para analisar situações, conversar com densidade ou defender o que pensa.</p>
+          </div>
+        </article>
+
+        <article class="perda-bloco">
+          <span class="perda-badge">03</span>
+          <div>
+            <h3>Você perde o que leu mesmo quando tenta insistir</h3>
+            <p>Ler sem método de retenção e síntese faz o esforço evaporar: você passa os olhos nas páginas, mas na semana seguinte não sabe explicar o que o livro mudou em você.</p>
+          </div>
+        </article>
+
+        <article class="perda-bloco">
+          <span class="perda-badge">04</span>
+          <div>
+            <h3>Você perde autonomia intelectual na era da IA</h3>
+            <p>Quando você depende de resumos automáticos e respostas prontas, outra mente faz o trabalho de pensar por você — e você perde o músculo de julgar com critério.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULAS GRATUITAS (YOUTUBE) -->
+  <section id="aulas-gratis" class="secao-creme">
+    <div class="wrap">
+      <div class="selo selo-claro">Prévias no YouTube</div>
+      <h2 class="titulo-secao">
+        Assista às <span class="fonte-script">aulas gratuitas</span>
+      </h2>
+      <p class="subtitulo-secao">
+        Conheça o ritmo, a clareza e a profundidade das aulas antes de fazer sua inscrição.
+      </p>
+
+      <div class="grid-3">
+        <article class="card-video">
+          <div class="video-area" data-youtube-id="">
+            <div class="video-capa" onclick="abrirPreview(this)">
+              <div class="botao-play">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span>Aula Gratuita • Em breve</span>
+            </div>
+          </div>
+          <div class="video-texto">
+            <small>Módulo 1 • Hábito</small>
+            <h3>Por que paramos de ler no mundo digital</h3>
+            <p>Como a dinâmica das telas afeta a atenção e como reeducar o hábito com calma.</p>
+          </div>
+        </article>
+
+        <article class="card-video">
+          <div class="video-area" data-youtube-id="">
+            <div class="video-capa" onclick="abrirPreview(this)">
+              <div class="botao-play">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span>Aula Gratuita • Em breve</span>
+            </div>
+          </div>
+          <div class="video-texto">
+            <small>Módulo 2 • Atenção</small>
+            <h3>Como ler com atenção e sair do piloto automático</h3>
+            <p>Ambiente, atrito consciente, ancoragem motora e o resuminho de 1 linha.</p>
+          </div>
+        </article>
+
+        <article class="card-video">
+          <div class="video-area" data-youtube-id="">
+            <div class="video-capa" onclick="abrirPreview(this)">
+              <div class="botao-play">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span>Aula Gratuita • Em breve</span>
+            </div>
+          </div>
+          <div class="video-texto">
+            <small>Módulo 5 • Pensamento Crítico</small>
+            <h3>Como não cair em armadilhas e pseudociência</h3>
+            <p>Como avaliar argumentos com rigor em vez de aceitar qualquer afirmação pronta.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULOS COM AS CAPAS ENVIADAS (1.png a 5.png) -->
+  <section id="modulos" class="secao-escura">
+    <div class="wrap">
+      <div class="selo selo-escuro">Grade Completa • 30 Aulas</div>
+      <h2 class="titulo-secao">
+        O que você vai estudar em cada <span class="fonte-script destaque-palavra">módulo</span>
+      </h2>
+      <p class="subtitulo-secao">
+        Clique na capa de um módulo ou na barra abaixo para abrir e conferir todas as aulas.
+      </p>
+
+      <div class="grid-capas">
+        <div class="capa-box ativo" onclick="focarModulo(0)">
+          <img src="https://i.postimg.cc/J4bgmNGD/1.png" alt="Módulo 1 - A Psicologia do Hábito de Leitura">
+          <div class="capa-legenda">
+            <small>Módulo 1</small>
+            <strong>A Psicologia do Hábito de Leitura</strong>
+          </div>
+        </div>
+        <div class="capa-box" onclick="focarModulo(1)">
+          <img src="https://i.postimg.cc/rFSbc1KR/2.png" alt="Módulo 2 - A Neurociência do Cérebro Leitor">
+          <div class="capa-legenda">
+            <small>Módulo 2</small>
+            <strong>A Neurociência do Cérebro Leitor</strong>
+          </div>
+        </div>
+        <div class="capa-box" onclick="focarModulo(2)">
+          <img src="https://i.postimg.cc/QxpPsQHW/3.png" alt="Módulo 3 - Curadoria, Gêneros e Escolha de Livros">
+          <div class="capa-legenda">
+            <small>Módulo 3</small>
+            <strong>Curadoria, Gêneros e Escolha de Livros</strong>
+          </div>
+        </div>
+        <div class="capa-box" onclick="focarModulo(3)">
+          <img src="https://i.postimg.cc/02p3xYbw/4.png" alt="Módulo 4 - Memória, Retenção e Sistemas de Anotação">
+          <div class="capa-legenda">
+            <small>Módulo 4</small>
+            <strong>Memória, Retenção e Sistemas de Anotação</strong>
+          </div>
+        </div>
+        <div class="capa-box" onclick="focarModulo(4)">
+          <img src="https://i.postimg.cc/yYF5Bmk0/5.png" alt="Módulo 5 - Pensamento Crítico e Autonomia Intelectual">
+          <div class="capa-legenda">
+            <small>Módulo 5</small>
+            <strong>Pensamento Crítico e Autonomia Intelectual</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="lista-detalhes" id="listaModulos">
+        <details class="modulo-detalhe" open>
+          <summary>
+            <div>
+              <span class="sumario-sub">Módulo 1 • Aulas 01 a 09</span>
+              <span class="sumario-titulo">A Psicologia do Hábito de Leitura</span>
+            </div>
+            <div class="sumario-dir">
+              <span>9 aulas</span>
+              <span class="seta-detalhe"></span>
+            </div>
+          </summary>
+          <div class="conteudo-detalhe">
+            <p>História do acesso aos livros, impacto na saúde física, mental e na empatia, além de micro-metas de baixo atrito para retomar o hábito.</p>
+            <ul class="lista-aulas">
+              <li><span>01</span> Introdução: o convite para desacelerar</li>
+              <li><span>02</span> Como começamos a ler</li>
+              <li><span>03</span> Quando os livros começaram a se tornar comuns (Gutenberg)</li>
+              <li><span>04</span> Por que paramos de ler</li>
+              <li><span>05</span> Os benefícios da leitura para o corpo</li>
+              <li><span>06</span> Os benefícios da leitura para a mente</li>
+              <li><span>07</span> Como a leitura nos torna seres humanos melhores</li>
+              <li><span>08</span> Como voltar a ler?</li>
+              <li><span>09</span> Desafio: voltar a ler</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="modulo-detalhe">
+          <summary>
+            <div>
+              <span class="sumario-sub">Módulo 2 • Aulas 10 a 14</span>
+              <span class="sumario-titulo">A Neurociência do Cérebro Leitor</span>
+            </div>
+            <div class="sumario-dir">
+              <span>5 aulas</span>
+              <span class="seta-detalhe"></span>
+            </div>
+          </summary>
+          <div class="conteudo-detalhe">
+            <p>Caixa de letras, giro angular, reciclagem neuronal, leitura digital vs. analógica, ancoragem motora com o lápis e resuminho de 1 linha.</p>
+            <ul class="lista-aulas">
+              <li><span>10</span> Como o cérebro aprende a ler</li>
+              <li><span>11</span> A incrível capacidade da habilidade de leitura</li>
+              <li><span>12</span> A leitura no mundo digital</li>
+              <li><span>13</span> Como ler com atenção</li>
+              <li><span>14</span> Como saber se você está entendendo um livro</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="modulo-detalhe">
+          <summary>
+            <div>
+              <span class="sumario-sub">Módulo 3 • Aulas 15 a 18</span>
+              <span class="sumario-titulo">Curadoria, Gêneros e Escolha de Livros</span>
+            </div>
+            <div class="sumario-dir">
+              <span>4 aulas</span>
+              <span class="seta-detalhe"></span>
+            </div>
+          </summary>
+          <div class="conteudo-detalhe">
+            <p>Escolha de livros sem pressão externa, gêneros literários, Zona de Desenvolvimento Proximal e como encarar clássicos e obras densas.</p>
+            <ul class="lista-aulas">
+              <li><span>15</span> Como escolher um livro</li>
+              <li><span>16</span> Gêneros literários</li>
+              <li><span>17</span> Como saber se um livro é difícil demais para você agora</li>
+              <li><span>18</span> Como lidar com livros difíceis e clássicos</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="modulo-detalhe">
+          <summary>
+            <div>
+              <span class="sumario-sub">Módulo 4 • Aulas 19 a 22</span>
+              <span class="sumario-titulo">Memória, Retenção e Sistemas de Anotação</span>
+            </div>
+            <div class="sumario-dir">
+              <span>4 aulas</span>
+              <span class="seta-detalhe"></span>
+            </div>
+          </summary>
+          <div class="conteudo-detalhe">
+            <p>Curva do esquecimento, leitura como síntese, recuperação ativa, repetição espaçada, elaboração, ensinar e sistema de 3 camadas de anotação.</p>
+            <ul class="lista-aulas">
+              <li><span>19</span> Por que esquecemos o que lemos</li>
+              <li><span>20</span> Leitura como síntese, não memorização</li>
+              <li><span>21</span> Como lembrar do que lê</li>
+              <li><span>22</span> Anotações que ajudam a lembrar</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="modulo-detalhe">
+          <summary>
+            <div>
+              <span class="sumario-sub">Módulo 5 • Aulas 23 a 30</span>
+              <span class="sumario-titulo">Pensamento Crítico e Autonomia Intelectual</span>
+            </div>
+            <div class="sumario-dir">
+              <span>8 aulas</span>
+              <span class="seta-detalhe"></span>
+            </div>
+          </summary>
+          <div class="conteudo-detalhe">
+            <p>Ideia central, como questionar o autor, falácias e pseudociência, leitura sintópica, método Zettelkasten, filtros práticos e vida intelectual própria.</p>
+            <ul class="lista-aulas">
+              <li><span>23</span> Como identificar a ideia central de um livro</li>
+              <li><span>24</span> Como questionar o autor</li>
+              <li><span>25</span> Como não cair em armadilhas e pseudociência nos livros</li>
+              <li><span>26</span> Como conectar o que você lê com o que você já sabe</li>
+              <li><span>27</span> Leitura sintópica e rede de ideias (Método Zettelkasten)</li>
+              <li><span>28</span> Os 3 filtros para transformar leitura em conhecimento prático</li>
+              <li><span>29</span> Como construir uma vida intelectual própria</li>
+              <li><span>30</span> Encerramento e próximos passos da leitura</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos" class="secao-creme">
+    <div class="wrap">
+      <div class="selo selo-claro">Depoimentos</div>
+      <h2 class="titulo-secao">
+        O impacto do <span class="fonte-script">Mente Insubstituível</span> confirmado por quem está praticando
+      </h2>
+      <p class="subtitulo-secao">
+        Mais de 100 alunos já estão transformando a forma como leem, anotam e pensam no dia a dia.
+      </p>
+
+      <div class="depoimentos-grade">
+        <article class="depoimento-item principal">
+          <div>
+            <span class="depoimento-aspas">“</span>
+            <p>
+              Eu tinha vários livros encostados e sempre começava com empolgação na segunda e largava na quinta. Quando entendi como o meu cérebro funcionava no meio das distrações e comecei com metas pequenas de verdade, a leitura parou de ser um peso. Hoje leio todos os dias com calma, anoto o que faz sentido e sinto que minha mente não está mais no automático.
+            </p>
+          </div>
+          <div class="depoimento-rodape">
+            <span class="depoimento-nome">Camila</span>
+            <span class="depoimento-foco">Hábito e foco</span>
+          </div>
+        </article>
+
+        <article class="depoimento-item">
+          <div>
+            <span class="depoimento-aspas">“</span>
+            <p>
+              Passei anos achando que ler bem era ler rápido. Aprender a fazer o resuminho de uma linha e usar o caderno com o sistema de camadas mudou completamente o quanto eu lembro do que leio.
+            </p>
+          </div>
+          <div class="depoimento-rodape">
+            <span class="depoimento-nome">Rafael</span>
+            <span class="depoimento-foco">Memória e anotações</span>
+          </div>
+        </article>
+
+        <article class="depoimento-item">
+          <div>
+            <span class="depoimento-aspas">“</span>
+            <p>
+              A aula sobre armadilhas e argumentos em livros abriu meus olhos. Hoje eu leio com muito mais critério, separo o que tem fundamento do que é só discurso bonito e consigo formar minha própria opinião.
+            </p>
+          </div>
+          <div class="depoimento-rodape">
+            <span class="depoimento-nome">Beatriz</span>
+            <span class="depoimento-foco">Pensamento crítico</span>
+          </div>
+        </article>
+
+        <article class="depoimento-item">
+          <div>
+            <span class="depoimento-aspas">“</span>
+            <p>
+              Eu sempre desistia de livros clássicos e mais densos porque achava que o problema era comigo. Saber escolher no meu momento e respeitar meu ritmo fez toda a diferença.
+            </p>
+          </div>
+          <div class="depoimento-rodape">
+            <span class="depoimento-nome">Lucas</span>
+            <span class="depoimento-foco">Curadoria e clássicos</span>
+          </div>
+        </article>
+
+        <article class="depoimento-item">
+          <div>
+            <span class="depoimento-aspas">“</span>
+            <p>
+              Ter material de apoio em todas as aulas ajuda demais na revisão. Volto nas fichas sempre que quero lembrar uma técnica de foco ou de síntese sem precisar reassistir tudo.
+            </p>
+          </div>
+          <div class="depoimento-rodape">
+            <span class="depoimento-nome">Fernanda</span>
+            <span class="depoimento-foco">Rotina de estudos</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É / NÃO É -->
+  <section class="secao-escura">
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="caixa-fit sim">
+          <h3>Este curso é para você se:</h3>
+          <ul>
+            <li><span>✓</span> Você quer ler, mas trava no começo ou perde o ritmo no meio do caminho.</li>
+            <li><span>✓</span> Sente que as telas atrapalham seu foco e quer recuperar a leitura imersiva.</li>
+            <li><span>✓</span> Quer lembrar melhor do que lê e organizar anotações de forma simples.</li>
+            <li><span>✓</span> Busca pensamento crítico e autonomia intelectual na era da IA.</li>
+          </ul>
+        </div>
+
+        <div class="caixa-fit nao">
+          <h3>Este curso não é para você se:</h3>
+          <ul>
+            <li><span>✕</span> Procura atalhos de leitura dinâmica para “engolir” livros sem reflexão.</li>
+            <li><span>✕</span> Busca fórmulas mágicas para decorar páginas inteiras sem esforço ativo.</li>
+            <li><span>✕</span> Quer apenas indicações prontas sem mudar sua forma de ler.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTORA -->
+  <section id="autora" class="secao-creme">
+    <div class="wrap">
+      <div class="card-autora">
+        <div class="foto-autora">
+          <img src="https://i.postimg.cc/KvnVFPRP/mente-insubstituivel-(2).jpg" alt="Amanda Kviatkovski">
+        </div>
+
+        <div>
+          <div class="selo selo-claro" style="margin-bottom:10px;">Quem conduz o curso</div>
+          <h3 style="color:var(--tinta-escura);">Amanda Kviatkovski</h3>
+          <p style="color:var(--tinta-suave);">
+            Escritora, autora independente de 15 livros publicados e especialista em comunicação e marketing. Dedico minha trajetória à escrita, à investigação da linguagem e ao estudo de como o cérebro humano lê, retém e constrói pensamento.
+          </p>
+          <p style="color:var(--tinta-suave);">
+            Criei o <strong style="color:var(--tinta-escura);">Mente Insubstituível</strong> para reunir fundamentos claros e ferramentas aplicáveis no dia a dia de quem quer ler com mais profundidade e autonomia.
+          </p>
+          <div class="tags-autora">
+            <span style="background:rgba(23,23,23,0.06);border-color:var(--borda-clara);color:var(--tinta-escura);">+ de 100 alunos</span>
+            <span style="background:rgba(23,23,23,0.06);border-color:var(--borda-clara);color:var(--tinta-escura);">15 livros publicados</span>
+            <span style="background:rgba(23,23,23,0.06);border-color:var(--borda-clara);color:var(--tinta-escura);">+1,5 milhão de páginas lidas na Amazon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section id="inscricao" class="secao-escura">
+    <div class="wrap">
+      <div class="card-oferta">
+        <div class="selo selo-claro">Inscrição</div>
+        <h2 class="titulo-secao" style="margin-bottom:10px;">
+          Comece sua jornada de <span class="fonte-script">leitura profunda</span>
+        </h2>
+        <p style="color:var(--tinta-suave); max-width:520px; margin:0 auto 24px;">
+          Acesso às 30 aulas gravadas em vídeo e aos materiais complementares do curso.
+        </p>
+
+        <div class="preco-riscado">De R$ 499,00 por</div>
+        <div class="preco-atual">R$ 197,00</div>
+        <div class="preco-parcelas">à vista ou em até 12x no cartão</div>
+
+        <ul class="lista-oferta">
+          <li><span>✓</span> 30 aulas gravadas divididas em 5 módulos</li>
+          <li><span>✓</span> Materiais de apoio para acompanhar as aulas</li>
+          <li><span>✓</span> Ferramentas práticas de curadoria e anotações</li>
+          <li><span>✓</span> Acesso imediato na plataforma</li>
+        </ul>
+
+        <a href="https://pay.kiwify.com.br/hS9TYkS" target="_blank" rel="noopener" class="btn btn-cta" style="width:100%; max-width:410px;">
+          Quero garantir minha vaga agora
+        </a>
+
+        <p class="link-aluno-oferta">
+          Já fez sua inscrição?
+          <a href="https://dashboard.kiwify.com.br/SEU-LINK-AREA-DE-MEMBROS" target="_blank" rel="noopener">
+            Já sou aluno — acessar minhas aulas
+          </a>
+        </p>
+
+        <div class="garantia-box">
+          <strong>Garantia de 7 dias:</strong> você pode assistir às aulas e explorar os materiais. Se não atender ao que você busca, basta solicitar o reembolso dentro do prazo.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="secao-creme">
+    <div class="wrap">
+      <h2 class="titulo-secao" style="text-align:center; margin-bottom:28px; color:var(--tinta-escura);">
+        Perguntas <span class="fonte-script">frequentes</span>
+      </h2>
+
+      <div class="lista-faq">
+        <details class="modulo-detalhe">
+          <summary>
+            <span style="font-weight:500; color:var(--tinta-escura);">Preciso já ter o hábito de leitura para acompanhar?</span>
+            <span class="seta-detalhe" style="color:var(--tinta-escura);"></span>
+          </summary>
+          <div class="conteudo-detalhe">
+            <p style="margin:0;">Não. O Módulo 1 começa exatamente pela reconstrução do hábito com micro-metas realistas para você voltar a ler sem culpa.</p>
+          </div>
+        </details>
+
+        <details class="modulo-detalhe">
+          <summary>
+            <span style="font-weight:500; color:var(--tinta-escura);">O método serve para ficção e não ficção?</span>
+            <span class="seta-detalhe" style="color:var(--tinta-escura);"></span>
+          </summary>
+          <div class="conteudo-detalhe">
+            <p style="margin:0;">Sim. Você vê desde gêneros literários, romances, contos e clássicos até retenção, anotações e leitura analítica para livros de estudo e não ficção.</p>
+          </div>
+        </details>
+
+        <details class="modulo-detalhe">
+          <summary>
+            <span style="font-weight:500; color:var(--tinta-escura);">Como acesso as aulas e os materiais após a compra?</span>
+            <span class="seta-detalhe" style="color:var(--tinta-escura);"></span>
+          </summary>
+          <div class="conteudo-detalhe">
+            <p style="margin:0;">Assim que a compra for confirmada, você recebe o acesso à área de membros para assistir às 30 aulas gravadas e baixar os materiais complementares.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p style="color:#fff; font-weight:500; margin:0 0 6px;">Mente Insubstituível • Amanda Kviatkovski</p>
+      <p style="margin:0;">
+        <a href="https://instagram.com/amandakviatkovski" target="_blank" rel="noopener">@amandakviatkovski</a> •
+        <a href="https://dashboard.kiwify.com.br/SEU-LINK-AREA-DE-MEMBROS" target="_blank" rel="noopener">Já sou aluno</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function focarModulo(index) {
+      const capas = document.querySelectorAll('.capa-box');
+      capas.forEach((c, i) => c.classList.toggle('ativo', i === index));
+
+      const detalhes = document.querySelectorAll('#listaModulos details.modulo-detalhe');
+      detalhes.forEach((d, i) => {
+        if (i === index) {
+          d.open = true;
+          d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    function abrirPreview(capaEl) {
+      const area = capaEl.closest('.video-area');
+      const id = area.getAttribute('data-youtube-id');
+      if (!id) {
+        alert('Quando publicar a aula gratuita no YouTube, cole o ID do vídeo em data-youtube-id="" neste card.');
+        return;
+      }
+      area.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" title="Aula gratuita Mente Insubstituível" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+  </script>
+</body>
+</html>

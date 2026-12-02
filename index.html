@@ -5,23 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Amanda Kviatkovski</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23FEC724'>AK</text></svg>">
 
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .navbar-logo {
-      display: inline-flex;
-      align-items: center;
-    }
-    .navbar-logo-img {
-      height: 40px;
-      width: auto;
-      border-radius: 8px;
-      object-fit: contain;
-    }
-  </style>
+
 </head>
 
 <body>
@@ -35,7 +24,7 @@
     <nav id="menu">
       <a href="#comecar">Por onde começar</a>
       <a href="#livros">Livros</a>
-      <a href="Mente Insubstituível.html">Curso</a>
+      <a href="Mente Insubstituivel.html">Curso</a>
       <a href="#sobre">Sobre</a>
       <a href="blog.html">Blog</a>
     </nav>
@@ -44,39 +33,48 @@
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
+<!-- HERO (CURSO PRINCIPAL) -->
+<section class="hero" data-theme="dark">
   <div class="hero-box">
 
     <div class="hero-left">
-      <span class="hero-eyebrow">Bestseller Amazon</span>
+      <span class="hero-eyebrow">Neurociência, Psicologia e Leitura Analítica</span>
 
-      <h1>Poesias intensas como um café forte</h1>
+      <h1>Leia e pense com profundidade na era da IA</h1>
 
       <p class="sub">
-        <strong style="color:#F5F5F5; opacity:0.95;">+1 milhão de páginas lidas na Amazon.</strong><br>
-        Baixe o primeiro capítulo do meu livro gratuitamente.
+        <strong style="color:#F5F5F5; opacity:0.95;">Para quem quer ler todos os dias, mas trava nas primeiras páginas e perde o foco fácil.</strong><br>
+        Um caminho prático para criar o hábito da leitura, lembrar do que leu e pensar por conta própria.
       </p>
 
-      <form class="form-glass" name="newsletter" method="POST" data-netlify="true" id="newsletter-form">
-        <input type="hidden" name="form-name" value="newsletter">
-        <input type="email" name="email" placeholder="Seu e-mail" required class="input-glass">
-        <button type="submit" id="submit-btn">Baixar capítulo</button>
-      </form>
+      <a href="Mente Insubstituivel.html" target="_blank" class="btn-hero-cta">
+        Quero construir meu hábito de leitura
+      </a>
 
       <div class="hero-proof">
-        <span>Poesias que te fazem chorar</span>
-        <span>+1 milhão de páginas lidas</span>
-        <span>Exposição internacional em Londres</span>
-      </div>
-
-      <div id="download-area" class="download-glass">
-        <a href="/fotos/Poesias e xícaras de café.pdf" target="_blank" class="btn-download">📥 Baixar meu capítulo agora</a>
+        <span>30 aulas em 5 módulos</span>
+        <span>+100 alunos</span>
+        <span>Garantia de 7 dias na Kiwify</span>
       </div>
     </div>
 
     <div class="hero-right">
-      <img src="fotos/poesias.jpg" class="book-cover" alt="Capa do livro">
+      <div class="hero-side-card">
+        <span class="hero-side-badge">Mente Insubstituível</span>
+        <h2>Crie o hábito de ler e pense por conta própria</h2>
+
+        <ul class="hero-side-list">
+          <li><span>✓</span> 30 aulas gravadas divididas em 5 módulos práticos</li>
+          <li><span>✓</span> Tracker dos 100 Dias e ficha do desafio</li>
+          <li><span>✓</span> Planilha de Curadoria, Guia de Caderno Físico e Template no Notion</li>
+        </ul>
+
+        <div class="hero-price-box">
+          <span class="hero-price-old">De R$ 499,00 por</span>
+          <span class="hero-price-now">R$ 197,00</span>
+          <span class="hero-price-sub">à vista ou em até 12x no cartão • Acesso imediato</span>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -198,8 +196,7 @@
         <a href="https://instagram.com/amandakviatkovski" target="_blank" class="social-tag">
           @amandakviatkovski
         </a>
-
-            </div>
+      </div>
     </div>
 
   </div>
@@ -292,41 +289,6 @@
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
 <script>
-  // formulário newsletter
-  const form = document.getElementById("newsletter-form");
-  const downloadArea = document.getElementById("download-area");
-  const button = document.getElementById("submit-btn");
-
-  if (form && downloadArea && button) {
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-
-      button.textContent = "Enviando...";
-      button.style.opacity = "0.7";
-
-      try {
-        await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(new FormData(form)).toString()
-        });
-
-        form.style.opacity = "0";
-        form.style.transform = "translateY(-10px)";
-
-        setTimeout(() => {
-          form.style.display = "none";
-          downloadArea.style.display = "block";
-        }, 300);
-
-      } catch (error) {
-        alert("Erro ao enviar. Tente novamente.");
-        button.textContent = "Baixar capítulo";
-        button.style.opacity = "1";
-      }
-    });
-  }
-
   // menu mobile
   const toggle = document.getElementById("menu-toggle");
   const menu = document.getElementById("menu");

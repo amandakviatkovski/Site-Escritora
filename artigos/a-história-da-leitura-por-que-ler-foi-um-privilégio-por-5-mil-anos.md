@@ -2,9 +2,13 @@
 title: "A História da Leitura: Por Que Ler Foi um Privilégio por 5 Mil Anos"
 date: 2026-06-28T15:53:01.790Z
 categoria: Leituras
+excerpt: Entenda como a leitura evoluiu e por que ela mudou a história da humanidade.
 leitura: 6 minutos
 capa: /fotos/blog/gemini_generated_image_m8f4y7m8f4y7m8f4.png
-excerpt: Entenda como a leitura evoluiu e por que ela mudou a história da humanidade.
+autor:
+  foto: /fotos/blog/x.png
+  nome: Amanda Kviatkovski
+  cargo: Escritora
 ---
 Você está aqui, agora, lendo este texto. Provavelmente pelo celular ou computador, depois de já ter passado por um monte de conteúdo nas redes sociais. Talvez você nem lembre de tudo que consumiu hoje. É muita coisa, né?
 

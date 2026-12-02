@@ -11,6 +11,7 @@ capa: /fotos/blog/os-livros-não-podem-morrer-4-.png
 autor:
   nome: Amanda Kviatkovski
   cargo: Escritora
+  foto: /fotos/blog/x.png
 ---
 <!--StartFragment-->
 

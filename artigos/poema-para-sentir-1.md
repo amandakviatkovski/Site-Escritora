@@ -8,6 +8,7 @@ capa: /fotos/blog/7a7646c2ec6f0f14526d4f131efb3497.jpg
 autor:
   nome: Amanda Kviatkovski
   cargo: Escritora
+  foto: /fotos/blog/x.png
 ---
 
 As três da manhã é quando a gente se encontra de verdade.

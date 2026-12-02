@@ -10,6 +10,7 @@ capa: /fotos/blog/21b76f373373ed161d68bfec802bec25.jpg
 autor:
   nome: Amanda Kviatkovski
   cargo: Escritora
+  foto: /fotos/blog/x.png
 ---
 <!--StartFragment-->
 

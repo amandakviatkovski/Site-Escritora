@@ -180,12 +180,17 @@
       const autorHTML = post.autor
         ? `
           <div class="bento-author">
-            ${post.autor.foto ? `<img src="${post.autor.foto}" alt="${post.autor.nome}" class="bento-author-photo">` : `<div class="bento-author-placeholder"></div>`}
-            <div class="bento-author-info">
-              <span class="bento-author-name">${post.autor.nome}</span>
-              <span class="bento-author-role">${post.autor.cargo || 'Escritor'}</span>
-            </div>
-          </div>
+  <img 
+    src="${post.autor?.foto || 'x.png'}" 
+    alt="${post.autor?.nome || 'Autor'}" 
+    class="bento-author-photo"
+  >
+  <div class="bento-author-info">
+    <span class="bento-author-name">${post.autor?.nome || 'Amanda Kviatkovski'}</span>
+    <span class="bento-author-role">${post.autor?.cargo || 'Escritora'}
+    </span>
+  </div>
+</div>
         `
         : '';
 

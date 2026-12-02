@@ -9,6 +9,7 @@ capa: /fotos/blog/foto-aula-1.png
 autor:
   nome: Amanda Kviatkovski
   cargo: Escritora
+  foto: /fotos/blog/x.png
 ---
 De quatro em quatro anos, o Instituto Pró-Livro (IPL) realiza a pesquisa Retratos da Leitura no Brasil. Trata-se do mapeamento mais completo e detalhado sobre o comportamento e os hábitos de leitura da nossa população. A 6ª edição do levantamento, divulgada no final de 2024, trouxe um alerta histórico: pela primeira vez na série histórica da pesquisa, os não-leitores são maioria no país.
 

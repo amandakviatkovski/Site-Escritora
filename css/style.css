@@ -126,154 +126,145 @@ nav a {
 
 
 /* =========================
-   HERO
+   HERO (COLUNA ÚNICA • ESTÉTICA MENTE INSUBSTITUÍVEL)
 ========================= */
 .hero {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at 18% 25%, rgba(254,199,36,0.16), transparent 28%),
-    radial-gradient(circle at 80% 70%, rgba(162,59,52,0.14), transparent 30%),
-    #111111;
-  padding-top: 70px;
-  overflow: hidden;
-}
-
-.hero-box {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 70px 60px;
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 70px;
-  align-items: center;
-}
-
-.hero-left {
+  padding: 112px 28px 84px;
   position: relative;
-  padding: 42px;
-  border-radius: 24px;
-  background: rgba(255,255,255,0.035);
-  border: 1px solid rgba(255,255,255,0.09);
-  box-shadow: 0 24px 80px rgba(0,0,0,0.32);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(45, 212, 191, 0.12), transparent 44%),
+    radial-gradient(circle at 78% 30%, rgba(251, 146, 60, 0.14), transparent 46%),
+    radial-gradient(circle at 50% 82%, rgba(232, 223, 94, 0.14), transparent 52%),
+    #0A0A0C;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-single {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 24px;
 }
 
-.hero-eyebrow {
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 223, 94, 0.34);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #FEC724;
+  color: #E8DF5E;
 }
 
-.hero-box h1 {
+.hero-single h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.hero-single h1 em {
+  font-style: italic;
+  background: linear-gradient(115deg, #FF7B54 0%, #FFB26B 34%, #E8DF5E 68%, #4ADE80 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 4px;
+}
+
+.hero-lead {
   font-family: 'Montserrat', sans-serif;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 1.22;
-  color: #F5F5F5;
-  letter-spacing: 0.04em;
-}
-
-.sub {
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.8;
-  color: #F5F5F5;
-  opacity: 0.72;
+  color: rgba(245, 245, 247, 0.78);
+  max-width: 620px;
   font-weight: 400;
 }
 
-.hero-right {
+.hero-lead strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.hero-pistas {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
 }
 
-.book-cover {
-  width: 100%;
-  max-width: 330px;
-  border-radius: 8px;
-  box-shadow: 0 28px 80px rgba(0,0,0,0.55);
-  transform: rotate(1.5deg);
+.hero-pistas span {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(245, 245, 247, 0.86);
+  font-size: 12px;
+  font-weight: 500;
 }
 
-
-/* =========================
-   FORM
-========================= */
-.form-glass {
+.hero-cta-wrap {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 12px;
-  width: 100%;
+  margin-top: 8px;
 }
 
-.input-glass {
-  padding: 15px 17px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(254,199,36,0.48);
-  background: rgba(255,255,255,0.08);
-  outline: none;
-  color: #F5F5F5;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
-  transition: border-color 0.2s;
-}
-
-.input-glass::placeholder {
-  color: rgba(255,255,255,0.68);
-}
-
-.input-glass:focus {
-  border-color: #FEC724;
-  background: rgba(255,255,255,0.12);
-  box-shadow: 0 0 0 4px rgba(254,199,36,0.12);
-}
-
-#submit-btn {
-  padding: 15px;
-  border-radius: 10px;
-  border: none;
-  background: #FEC724;
-  color: #1B1B1B;
+.btn-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  border-radius: 999px;
+  border: 1px solid #E8DF5E;
+  background: #E8DF5E;
+  color: #0A0A0C;
   font-family: 'Montserrat', sans-serif;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 0.2s, opacity 0.2s;
-  width: 100%;
-}
-
-#submit-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
-}
-
-.download-glass {
-  display: none;
-  margin-top: 16px;
-  padding: 14px;
-  border-radius: 10px;
-  background: rgba(136,144,93,0.1);
-  border: 1px solid rgba(136,144,93,0.25);
-  text-align: center;
-  animation: fadeIn 0.5s ease forwards;
-}
-
-.download-glass a {
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  color: #88905D;
-  font-weight: 600;
-  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-hero-cta:hover {
+  background: #F3EC78;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(232, 223, 94, 0.2);
+}
+
+.hero-sublink {
+  font-size: 12px;
+  color: rgba(245, 245, 247, 0.56);
+  letter-spacing: 0.02em;
 }
 
 
@@ -367,33 +358,6 @@ nav a {
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.04em;
-}
-
-/* Botão principal da hero (mesmo estilo do #submit-btn) */
-.btn-hero-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 24px;
-  border-radius: 10px;
-  border: none;
-  background: #FEC724;
-  color: #1B1B1B;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s, opacity 0.2s;
-  width: 100%;
-  text-align: center;
-}
-
-.btn-hero-cta:hover {
-  opacity: 0.92;
-  transform: translateY(-2px);
 }
 
 
@@ -857,104 +821,6 @@ section {
   scroll-margin-top: 90px;
 }
 
-.hero-proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.hero-proof span {
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(254,199,36,0.22);
-  color: #F5F5F5;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-}
-
-
-/* =========================
-   CARD LATERAL DA HERO (preço do curso)
-========================= */
-.hero-side-card {
-  width: 100%;
-  max-width: 380px;
-  padding: 36px 32px;
-  border-radius: 24px;
-  background: rgba(255,255,255,0.035);
-  border: 1px solid rgba(255,255,255,0.09);
-  box-shadow: 0 24px 80px rgba(0,0,0,0.45);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  color: #F5F5F5;
-}
-
-.hero-side-badge {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #FEC724;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(254,199,36,0.1);
-  border: 1px solid rgba(254,199,36,0.28);
-}
-
-.hero-side-card h2 {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #F5F5F5;
-}
-
-.hero-side-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 13px;
-  line-height: 1.55;
-  color: rgba(245,245,245,0.82);
-}
-
-.hero-side-list span {
-  color: #FEC724;
-  font-weight: 700;
-  margin-right: 6px;
-}
-
-.hero-price-box {
-  padding-top: 14px;
-  border-top: 1px solid rgba(255,255,255,0.09);
-}
-
-.hero-price-old {
-  display: block;
-  font-size: 12px;
-  color: rgba(245,245,245,0.5);
-  text-decoration: line-through;
-}
-
-.hero-price-now {
-  display: block;
-  font-size: 28px;
-  font-weight: 800;
-  color: #FEC724;
-  margin: 2px 0;
-}
-
-.hero-price-sub {
-  display: block;
-  font-size: 12px;
-  color: rgba(245,245,245,0.68);
-}
-
 
 /* =========================
    ANIMAÇÕES
@@ -975,19 +841,6 @@ section {
    TABLET (769px a 960px)
 ========================= */
 @media (min-width: 769px) and (max-width: 960px) {
-  .hero-box {
-    padding: 50px 28px;
-    gap: 32px;
-  }
-
-  .hero-left {
-    padding: 30px 24px;
-  }
-
-  .hero-box h1 {
-    font-size: 32px;
-  }
-
   .about-inner {
     gap: 40px;
   }
@@ -1047,29 +900,11 @@ section {
     color: #FEC724;
   }
 
-  .hero-box {
-    grid-template-columns: 1fr;
-    padding: 36px 22px 60px;
-    gap: 34px;
+  .hero {
+    padding: 96px 20px 64px;
   }
 
-  .hero-left {
-    padding: 28px 22px;
-  }
-
-  .hero-right {
-    order: -1;
-  }
-
-  .book-cover {
-    max-width: 180px;
-  }
-
-  .hero-box h1 {
-    font-size: 27px;
-  }
-
-  .form-glass {
+  .btn-hero-cta {
     width: 100%;
   }
 

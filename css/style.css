@@ -25,7 +25,7 @@ img {
 ========================= */
 .navbar {
   position: fixed;
-  top: 0;
+  top: 52px;
   width: 100%;
   z-index: 1000;
   height: 70px;
@@ -133,7 +133,7 @@ nav a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 112px 28px 84px;
+  padding: 152px 28px 84px; 
   position: relative;
   overflow: hidden;
   background:
@@ -901,7 +901,7 @@ section {
   }
 
   .hero {
-    padding: 96px 20px 64px;
+     padding: 144px 20px 64px;
   }
 
   .btn-hero-cta {
@@ -964,4 +964,313 @@ section {
   .footer-bottom {
     text-align: center;
   }
+   /* =========================
+   BANNER ROTATIVO (topo)
+========================= */
+.promo-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  z-index: 1001;               /* acima da navbar */
+  overflow: hidden;
+  background: #0A0A0C;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.promo-banner-track {
+  position: relative;
+  height: 100%;
+}
+
+.promo-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  text-decoration: none;
+  color: #F5F5F5;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: promoFade 10s infinite;
+  will-change: opacity;
+}
+
+.promo-slide:nth-child(1) { animation-delay: 0s; }
+.promo-slide:nth-child(2) { animation-delay: 5s; }
+
+.promo-slide-curso {
+  background: linear-gradient(90deg, #0A0A0C 0%, #1a1a0a 50%, #0A0A0C 100%);
+}
+
+.promo-slide-editora {
+  background: linear-gradient(90deg, #1a0e0e 0%, #2a1818 50%, #1a0e0e 100%);
+}
+
+.promo-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.promo-slide-curso .promo-tag { background: #E8DF5E; color: #0A0A0C; }
+.promo-slide-editora .promo-tag { background: #A23B34; color: #FFFFFF; }
+
+.promo-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70vw;
+}
+
+.promo-text strong { font-weight: 700; }
+
+.promo-arrow {
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+@keyframes promoFade {
+  0%   { opacity: 0; }
+  5%   { opacity: 1; }
+  45%  { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-slide { animation: none; }
+  .promo-slide:nth-child(1) { opacity: 1; }
+}
+
+
+/* =========================
+   CURSO DE LEITURA (promo)
+   — segue o design do site (dark + Playfair + Montserrat)
+========================= */
+.curso-promo {
+  padding: 100px 24px;
+  background: #111111;
+  text-align: center;
+}
+
+.curso-promo-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.curso-promo h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.curso-promo-lead {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(245, 245, 247, 0.72);
+  max-width: 620px;
+}
+
+.curso-promo-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 620px;
+  margin-top: 6px;
+}
+
+.curso-promo-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.02);
+}
+
+.curso-promo-stats strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: #E8DF5E;
+  line-height: 1;
+}
+
+.curso-promo-stats span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.5);
+}
+
+.curso-promo-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.curso-promo-sublink {
+  font-size: 12px;
+  color: rgba(245, 245, 247, 0.5);
+  letter-spacing: 0.02em;
+}
+
+
+/* =========================
+   EDITORA DE LIVROS (promo)
+   — versão light, contraste com o curso
+========================= */
+.editora-promo {
+  padding: 100px 24px;
+  background: #F2F2F2;
+  text-align: center;
+}
+
+.editora-promo-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.editora-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(27,27,27,0.04);
+  border: 1px solid rgba(162,59,52,0.28);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #A23B34;
+}
+
+.editora-promo h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: #1B1B1B;
+}
+
+.editora-promo-lead {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(27,27,27,0.72);
+  max-width: 620px;
+}
+
+.editora-promo-services {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.editora-promo-services span {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(27,27,27,0.08);
+  font-size: 12px;
+  font-weight: 500;
+  color: #1B1B1B;
+  letter-spacing: 0.02em;
+}
+
+.editora-promo-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-editora-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  border-radius: 999px;
+  border: 1px solid #A23B34;
+  background: #A23B34;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-editora-cta:hover {
+  background: #8a2f29;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(162,59,52,0.24);
+}
+
+.editora-promo-sublink {
+  font-size: 12px;
+  color: rgba(27,27,27,0.45);
+  letter-spacing: 0.02em;
+}
+
+
+/* =========================
+   RESPONSIVO — banner + novas seções
+========================= */
+@media (max-width: 768px) {
+  .promo-banner { height: 48px; }
+  .navbar { top: 48px; }
+
+  .promo-slide { font-size: 11.5px; gap: 8px; padding: 0 14px; }
+  .promo-tag { font-size: 9px; padding: 2px 8px; }
+  .promo-text { max-width: 62vw; }
+
+  .curso-promo,
+  .editora-promo { padding: 64px 20px; }
+
+  .curso-promo-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .curso-promo-stats strong { font-size: 20px; }
+
+  .btn-editora-cta { width: 100%; }
+}
 }

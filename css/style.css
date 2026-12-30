@@ -1792,4 +1792,16 @@ nav a {
     text-align: center;
     gap: 16px;
   }
+   /* Ajusta o @ do Instagram no bloco do autor (fundo claro do blog) */
+.article-author .social-tag {
+  color: #A23B34;
+  border-color: rgba(162,59,52,0.3);
+  background: rgba(162,59,52,0.06);
+}
+
+.article-author .social-tag:hover {
+  background: rgba(162,59,52,0.12);
+  border-color: #A23B34;
+  color: #A23B34;
+}
 }

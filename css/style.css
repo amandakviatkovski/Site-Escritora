@@ -1998,3 +1998,21 @@ body:has(.article-main) .social-tag:hover,
   justify-content: center;
   width: 100%;
 }
+/* =========================
+   CAPAS DOS LIVROS — SEM BORDA BRANCA
+========================= */
+.books-grid-all .book-card img,
+.books .book-card img {
+  background: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  padding: 0 !important;
+  box-shadow:
+    0 12px 24px rgba(0,0,0,0.25),
+    0 4px 8px rgba(0,0,0,0.15) !important;
+  border-radius: 4px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}

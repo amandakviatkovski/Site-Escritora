@@ -1,10 +1,3 @@
-/* =========================
-   PARTIALS — navbar + footer
-   Injeta os partials e inicializa menu/tema.
-   Funciona em qualquer página que tenha
-   #navbar-placeholder e #footer-placeholder.
-========================= */
-
 async function loadPartial(url, placeholderId) {
   try {
     const res = await fetch(url);
@@ -19,8 +12,8 @@ async function loadPartial(url, placeholderId) {
 
 async function initSite() {
   await Promise.all([
-    loadPartial("partials/navbar.html", "navbar-placeholder"),
-    loadPartial("partials/footer.html", "footer-placeholder")
+    loadPartial("/partials/navbar.html", "navbar-placeholder"),
+    loadPartial("/partials/footer.html", "footer-placeholder")
   ]);
   initNavbar();
 }
@@ -29,7 +22,6 @@ function initNavbar() {
   const navbar = document.getElementById("navbar");
   if (!navbar) return;
 
-  /* --- menu mobile --- */
   const toggle = document.getElementById("menu-toggle");
   const menu = document.getElementById("menu");
   if (toggle && menu) {
@@ -48,16 +40,13 @@ function initNavbar() {
     navbar.classList.remove("navbar-light");
   };
 
-  /* --- tema forçado por body[data-navbar-theme] --- */
   const forced = document.body.getAttribute("data-navbar-theme");
   if (forced === "light") { setLight(); return; }
   if (forced === "dark")  { setDark();  return; }
 
-  /* --- páginas sem section[data-theme] (blog/artigo) → navbar clara --- */
   const themedSections = document.querySelectorAll("section[data-theme]");
   if (themedSections.length === 0) { setLight(); return; }
 
-  /* --- troca de tema por scroll (index) --- */
   function updateNavbar() {
     const scrollY = window.scrollY + navbar.getBoundingClientRect().bottom + 1;
     let theme = "dark";

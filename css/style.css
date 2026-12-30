@@ -2030,3 +2030,14 @@ body:has(.article-main) .social-tag:hover,
   flex-shrink: 0;
   display: block;
 }
+
+/* Empurra a seção "Por onde começar" pra baixo da navbar + banner */
+.start {
+  padding-top: calc(var(--banner-h) + var(--navbar-h) + 60px) !important;
+}
+
+@media (max-width: 768px) {
+  .start {
+    padding-top: calc(var(--banner-h) + var(--navbar-h) + 40px) !important;
+  }
+}

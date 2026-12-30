@@ -4,26 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Biografia - Amanda Kviatkovski</title>
-
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23FEC724'>AK</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body>
+<body class="blog-page">
 
-<header class="navbar" id="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="navbar-logo">
-      <img src="fotos/Logotipo%20Amanda%20Kviatkovski.png" alt="Amanda Kviatkovski" class="navbar-logo-img">
-    </a>
-   <nav id="menu">
-      <a href="#comecar">Por onde começar</a>
-      <a href="#livros">Livros</a>
-      <a href="#sobre">Sobre</a>
-      <a href="blog.html">Blog</a>
-      <a href="Mente-insubstituivel.html">Curso</a>
-    </nav>
-</header>
+<!-- NAVBAR (partial) -->
+<div id="navbar-placeholder"></div>
 
 <section style="padding:140px 20px; max-width:800px; margin:auto;">
 
@@ -31,6 +20,7 @@
   <div class="glass" style="padding:40px; border-radius:16px; text-align:center;">
 
     <img src="https://m.media-amazon.com/images/I/815NxqrDtKL._SY466_.jpg"
+         alt="Amanda Kviatkovski"
          style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:20px;">
 
     <h1>Amanda Kviatkovski</h1>
@@ -67,7 +57,7 @@
   <!-- CTA -->
   <div style="margin-top:50px; text-align:center;">
 
-    <a href="livros.html"
+    <a href="/livros.html"
        style="padding:12px 18px; background:#b89b6a; color:white; text-decoration:none; border-radius:8px;">
       Explorar livros
     </a>
@@ -75,6 +65,12 @@
   </div>
 
 </section>
+
+<!-- FOOTER (partial) -->
+<div id="footer-placeholder"></div>
+
+<!-- Partials JS (navbar + footer) -->
+<script src="/js/partials.js" defer></script>
 
 </body>
 </html>

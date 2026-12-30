@@ -1965,3 +1965,36 @@ body:has(.article-main) .social-tag:hover,
     max-width: 100%;
   }
 }
+/* =========================
+   AJUSTES FINAIS DOS LIVROS
+========================= */
+
+/* Tira qualquer borda/fundo branco das capas */
+.books-grid-all .book-card img,
+.book-card img {
+  background: transparent !important;
+  border: none !important;
+  box-shadow:
+    0 12px 24px rgba(0,0,0,0.25),
+    0 4px 8px rgba(0,0,0,0.15) !important;
+}
+
+/* Botões Amazon e Uiclap com o MESMO tamanho de fonte e mesma altura */
+.books-grid-all .btn-amazon,
+.books-grid-all .btn-uiclap,
+.book-card .btn-amazon,
+.book-card .btn-uiclap {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px !important;
+  margin-top: 8px !important;
+  line-height: 1.2;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}

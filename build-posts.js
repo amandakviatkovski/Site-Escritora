@@ -3,8 +3,8 @@ const path = require('path');
 const matter = require('gray-matter');
 const { marked } = require('marked');
 
-// ⚠️ Troque pelo domínio final do seu site (usado no canonical e og:url)
-const SITE_URL = "https://seudominio.com.br";
+// Domínio final do site (usado no canonical e og:url)
+const SITE_URL = "https://amandakviatkovski.vercel.app";
 
 // Função para formatar a data em português
 function formatarData(dataISO) {
@@ -23,7 +23,7 @@ function formatarData(dataISO) {
   return `${dia} de ${mes}, ${ano}`;
 }
 
-// Gera o HTML completo da página de um post (mesmo navbar/footer do index.html)
+// Gera o HTML completo da página de um post (mesmo navbar/footer de todas as páginas)
 function gerarTemplateHtml(post, conteudoMarkdown) {
   const corpoHtml = marked.parse(conteudoMarkdown);
   const descricao = post.excerpt ? post.excerpt.substring(0, 160).replace(/"/g, '&quot;') : '';
@@ -45,38 +45,23 @@ function gerarTemplateHtml(post, conteudoMarkdown) {
   <meta property="og:url" content="${SITE_URL}/artigos/${post.slug}.html">
 
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23FEC724'>AK</text></svg>">
+  <link rel="icon" type="image/png" href="/fotos/favicon.png">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/blog.css">
 </head>
-<body>
+<body class="blog-page">
 
-<header class="navbar navbar-light" id="navbar">
-  <div class="navbar-inner">
-    <a href="/index.html" class="navbar-logo">Amanda Kviatkovski</a>
-
-    <nav id="menu">
-      <a href="/index.html">Início</a>
-      <a href="/index.html#comecar">Por onde começar</a>
-      <a href="/index.html#livros">Livros</a>
-      <a href="/index.html#sobre">Sobre</a>
-      <a href="/index.html#faq">FAQ</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/newsletter.html">Newsletter</a>
-    </nav>
-
-    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
-  </div>
-</header>
+<!-- NAVBAR (partial) -->
+<div id="navbar-placeholder"></div>
 
 <main class="article-main">
 
   <header class="article-header">
     <div class="article-header-inner">
       <a href="/blog.html" class="article-back">← Blog</a>
+      <span class="bento-cat">${post.categoria}</span>
       <h1>${post.title}</h1>
       <div class="article-meta">
-        <span>${post.categoria}</span>
+        <span>Por ${post.autor.nome}</span>
         <span>·</span>
         <span>${post.data}</span>
         <span>·</span>
@@ -96,7 +81,7 @@ function gerarTemplateHtml(post, conteudoMarkdown) {
     <div>
       <strong>${post.autor.nome}</strong>
       <p>${post.autor.cargo}.</p>
-      <a href="https://instagram.com/amandakviatkovski" target="_blank" class="social-tag" style="margin-top:8px; display:inline-flex;">@amandakviatkovski</a>
+      <a href="https://instagram.com/amandakviatkovski" target="_blank" rel="noopener" class="social-tag" style="margin-top:8px; display:inline-flex;">@amandakviatkovski</a>
     </div>
   </div>
 
@@ -106,41 +91,11 @@ function gerarTemplateHtml(post, conteudoMarkdown) {
 
 </main>
 
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <span class="footer-name">Amanda Kviatkovski</span>
-      <p class="footer-tagline">Poesias intensas como um café forte.</p>
-    </div>
-    <div class="footer-links">
-      <span class="footer-col-title">Navegação</span>
-      <a href="/index.html">Início</a>
-      <a href="/livros.html">Livros</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/index.html#sobre">Sobre</a>
-    </div>
-    <div class="footer-social">
-      <span class="footer-col-title">Redes sociais</span>
-      <a href="https://instagram.com/amandakviatkovski" target="_blank" class="footer-social-link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        Instagram
-      </a>
-      <a href="https://www.tiktok.com/@amandakviatkovski" target="_blank" class="footer-social-link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
-        TikTok
-      </a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Amanda Kviatkovski. Feito com intensidade.</span>
-  </div>
-</footer>
+<!-- FOOTER (partial) -->
+<div id="footer-placeholder"></div>
 
-<script>
-  document.getElementById("menu-toggle").addEventListener("click", () => {
-    document.getElementById("menu").classList.toggle("active");
-  });
-</script>
+<!-- Partials JS -->
+<script src="/js/partials.js" defer></script>
 
 </body>
 </html>`;
@@ -148,7 +103,7 @@ function gerarTemplateHtml(post, conteudoMarkdown) {
 
 // Função principal
 function gerarPosts() {
-  console.log("📝 Gerando páginas de posts + posts.json...");
+  console.log("📝 Gerando páginas de posts + artigos.json...");
 
   const pastaArtigos = path.join(__dirname, "artigos");
 
@@ -185,7 +140,7 @@ function gerarPosts() {
       autor: {
         nome: data.autor?.nome || "Amanda Kviatkovski",
         cargo: data.autor?.cargo || "Escritora",
-        foto: data.autor?.foto || "/fotos/amanda kviatkovski.png"
+        foto: data.autor?.foto || "/fotos/amanda kviatkovski.JPEG"
       }
     };
 
@@ -197,12 +152,12 @@ function gerarPosts() {
   });
 
   fs.writeFileSync(
-    path.join(__dirname, "posts.json"),
+    path.join(__dirname, "artigos.json"),
     JSON.stringify(posts, null, 2),
     "utf-8"
   );
 
-  console.log(`\n🎉 ${posts.length} página(s) de post gerada(s) em /artigos e posts.json atualizado!`);
+  console.log(`\n🎉 ${posts.length} página(s) de post gerada(s) em /artigos e artigos.json atualizado!`);
 }
 
 gerarPosts();

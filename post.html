@@ -6,8 +6,7 @@
   <title>Carregando Artigo — Amanda Kviatkovski</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23FEC724'>AK</text></svg>">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
   <style>
     #loader {
       text-align: center;
@@ -18,7 +17,7 @@
     }
   </style>
 </head>
-<body>
+<body class="blog-page">
 
 <!-- NAVBAR -->
 <header class="navbar" id="navbar">
@@ -141,12 +140,9 @@
     return dados;
   }
 
-  // ✨ FUNÇÃO MELHORADA PARA CONVERTER MARKDOWN
+  // Função para converter markdown
   function converterMarkdown(texto) {
-    // Remove frontmatter
     texto = texto.replace(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/, "");
-    
-    // Remove barras invertidas estranhas
     texto = texto.replace(/\\\n/g, "\n");
     texto = texto.replace(/\\/g, "");
 
@@ -158,13 +154,11 @@
     while (i < linhas.length) {
       let linha = linhas[i];
 
-      // Pula linhas vazias (mas não para quando houver conteúdo depois)
       if (linha.trim() === "") {
         i++;
         continue;
       }
 
-      // BLOCKQUOTES (citações que começam com >)
       if (linha.trim().startsWith(">")) {
         let blockquote = [];
         while (i < linhas.length && linhas[i].trim().startsWith(">")) {
@@ -175,7 +169,6 @@
         continue;
       }
 
-      // TÍTULOS (## título ou # título)
       if (linha.trim().startsWith("##")) {
         html += `<h2>${linha.replace(/^#+\s*/, "").trim()}</h2>`;
         i++;
@@ -188,14 +181,9 @@
         continue;
       }
 
-      // PARÁGRAFOS E VERSOS
-      // Agrupa linhas consecutivas (sem linhas vazias) em um único parágrafo
       if (linha.trim() !== "") {
         let bloco = [];
-        
-        // Coleta todas as linhas consecutivas até uma linha vazia
         while (i < linhas.length && linhas[i].trim() !== "") {
-          // Ignora linhas que são apenas whitespace
           if (linhas[i].trim()) {
             bloco.push(linhas[i]);
           }
@@ -203,7 +191,6 @@
         }
 
         if (bloco.length > 0) {
-          // Processa cada linha do bloco
           let linhasProcessadas = bloco.map(l => {
             return l
               .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
@@ -211,15 +198,12 @@
               .trim();
           });
 
-          // Junta as linhas com <br> (quebra de linha HTML)
           let conteudoBloco = linhasProcessadas.join("<br>");
 
-          // Aplica a classe "article-lead" APENAS no primeiro parágrafo
           if (primeiroBloco) {
             html += `<p class="article-lead">${conteudoBloco}</p>`;
             primeiroBloco = false;
           } else {
-            // Todos os outros parágrafos com tamanho consistente
             html += `<p>${conteudoBloco}</p>`;
           }
         }
@@ -245,7 +229,6 @@
     try {
       console.log(`🔄 Carregando artigo: ${nomePost}`);
 
-      // Carrega o arquivo .md localmente
       const response = await fetch(`/artigos/${nomePost}.md`);
 
       if (!response.ok) {
@@ -257,16 +240,13 @@
       const textoBruto = await response.text();
       console.log("✅ Arquivo carregado");
 
-      // Extrai os dados do frontmatter
       const dados = extrairDados(textoBruto);
 
-      // Atualiza a página
       document.getElementById("artigo-titulo").innerText = dados.title;
       document.getElementById("artigo-categoria").innerText = dados.categoria;
       document.getElementById("artigo-leitura").innerText = dados.leitura;
       document.title = `${dados.title} — Amanda Kviatkovski`;
 
-      // Data formatada
       if (dados.date) {
         const dataFormatada = new Date(dados.date).toLocaleDateString(
           "pt-BR",
@@ -275,7 +255,6 @@
         document.getElementById("artigo-data").innerText = dataFormatada;
       }
 
-      // Capa
       if (dados.capa) {
         let caminho = dados.capa;
         if (caminho.startsWith("/")) {
@@ -286,11 +265,9 @@
         document.getElementById("artigo-capa-container").style.display = "none";
       }
 
-      // Converter markdown para HTML (CORRIGIDO!)
       const corpoHTML = converterMarkdown(textoBruto);
       document.getElementById("artigo-corpo").innerHTML = corpoHTML;
 
-      // Mostra o conteúdo
       document.getElementById("loader").style.display = "none";
       document.getElementById("article-content").style.display = "block";
 

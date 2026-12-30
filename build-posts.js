@@ -3,10 +3,8 @@ const path = require('path');
 const matter = require('gray-matter');
 const { marked } = require('marked');
 
-// Domínio final do site (usado no canonical e og:url)
 const SITE_URL = "https://amandakviatkovski.vercel.app";
 
-// Função para formatar a data em português
 function formatarData(dataISO) {
   const data = new Date(dataISO);
 
@@ -23,7 +21,6 @@ function formatarData(dataISO) {
   return `${dia} de ${mes}, ${ano}`;
 }
 
-// Gera o HTML completo da página de um post (mesmo navbar/footer de todas as páginas)
 function gerarTemplateHtml(post, conteudoMarkdown) {
   const corpoHtml = marked.parse(conteudoMarkdown);
   const descricao = post.excerpt ? post.excerpt.substring(0, 160).replace(/"/g, '&quot;') : '';
@@ -101,7 +98,6 @@ function gerarTemplateHtml(post, conteudoMarkdown) {
 </html>`;
 }
 
-// Função principal
 function gerarPosts() {
   console.log("📝 Gerando páginas de posts + artigos.json...");
 

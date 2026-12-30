@@ -1792,22 +1792,26 @@ nav a {
     text-align: center;
     gap: 16px;
   }
-   /* Corrige o @amandakviatkovski no final dos posts (fundo claro) */
-body:has(.article-main) .social-tag,
+   
+/* Força o @ do Instagram no post a ficar vinho (legível no fundo claro) */
 body:has(.article-body) .social-tag,
+body:has(.article-main) .social-tag,
 .article-main .social-tag,
-.article-author .social-tag {
+.article-author .social-tag,
+a.social-tag[href*="instagram.com/amandakviatkovski"] {
   color: #A23B34 !important;
   border-color: rgba(162,59,52,0.3) !important;
   background: rgba(162,59,52,0.06) !important;
 }
 
-body:has(.article-main) .social-tag:hover,
 body:has(.article-body) .social-tag:hover,
+body:has(.article-main) .social-tag:hover,
 .article-main .social-tag:hover,
-.article-author .social-tag:hover {
+.article-author .social-tag:hover,
+a.social-tag[href*="instagram.com/amandakviatkovski"]:hover {
   background: rgba(162,59,52,0.12) !important;
   border-color: #A23B34 !important;
   color: #A23B34 !important;
 }
+   
 }

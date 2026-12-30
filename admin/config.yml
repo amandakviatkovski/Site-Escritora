@@ -1,6 +1,9 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: amandakviatkovski/site-escritora
   branch: main
+  base_url: https://amandakviatkovski.vercel.app
+  auth_endpoint: api/auth
 
 media_folder: "fotos/blog"
 public_folder: "/fotos/blog"

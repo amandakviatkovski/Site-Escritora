@@ -1785,4 +1785,10 @@ nav a {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+   /* Garante fundo claro em qualquer página de artigo */
+body:has(.article-main),
+body:has(.article-body) {
+  background: #FAFAFA;
+  color: #1B1B1B;
+}
 }

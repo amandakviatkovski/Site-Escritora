@@ -23,8 +23,10 @@ function initNavbar() {
     .replace(/\/$/, '') || '/';
 
   navbar.querySelectorAll('nav a').forEach((a) => {
-    const href = (a.getAttribute('href') || '')
-      .replace(/^https?:\/\/[^/]+/, '')
+    const hrefAttr = a.getAttribute('href') || '';
+    if (hrefAttr.startsWith('http')) return;
+
+    const href = hrefAttr
       .replace(/\.html$/, '')
       .replace(/\/$/, '') || '/';
 

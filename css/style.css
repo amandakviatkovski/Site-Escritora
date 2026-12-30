@@ -2016,3 +2016,17 @@ body:has(.article-main) .social-tag:hover,
   object-position: center !important;
   display: block !important;
 }
+/* =========================
+   REDES SOCIAIS NO FOOTER
+========================= */
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+}
+
+.footer-social-link svg {
+  flex-shrink: 0;
+  display: block;
+}

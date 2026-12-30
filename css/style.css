@@ -17,7 +17,7 @@ body.with-banner {
 }
 
 body {
-  background: #111111;
+  background: #FAFAFA;
   color: #1B1B1B;
   font-family: 'Montserrat', sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -37,7 +37,12 @@ section {
 }
 
 /* Páginas de blog/artigo */
-body.blog-page {
+body.blog-page,
+body:has(.article-main),
+body:has(.article-header),
+body:has(.article-body),
+body:has(.blog-hero),
+body:has(.blog-grid-section) {
   background: #FAFAFA;
   color: #1B1B1B;
 }
@@ -1043,7 +1048,7 @@ nav a {
 }
 
 /* =========================
-   BLOG / ARTIGOS (antigo blog.css)
+   BLOG / ARTIGOS
 ========================= */
 .blog-hero {
   background: #F2F2F2;
@@ -1390,6 +1395,7 @@ nav a {
   max-width: 700px;
   margin: 0 auto;
   padding: 40px 24px 80px;
+  color: #1B1B1B;
 }
 
 .article-header {
@@ -1467,6 +1473,7 @@ nav a {
 .article-body {
   padding-top: 32px;
   font-family: 'Montserrat', sans-serif;
+  color: #1B1B1B;
 }
 
 .article-body p,
@@ -1601,6 +1608,7 @@ nav a {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 4px;
+  color: #1B1B1B;
 }
 
 .article-author p {
@@ -1648,6 +1656,19 @@ nav a {
 .article-nav-center:hover {
   background: #1B1B1B;
   color: #fff;
+}
+
+/* Categoria do post */
+.bento-cat {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(162,59,52,0.1);
+  color: #A23B34;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* =========================
@@ -1771,24 +1792,4 @@ nav a {
     text-align: center;
     gap: 16px;
   }
-   /* =========================
-   CATEGORIA DO POST
-========================= */
-.bento-cat {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(162,59,52,0.1);
-  color: #A23B34;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-   /* Garante fundo claro em qualquer página de artigo */
-body:has(.article-main),
-body:has(.article-body) {
-  background: #FAFAFA;
-  color: #1B1B1B;
-}
 }

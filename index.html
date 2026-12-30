@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Amanda Kviatkovski</title>
 
-  <!-- Favicon (mesma linha em todas as páginas) -->
-  <link rel="icon" type="image/png" href="fotos/favicon.png">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/fotos/favicon.png">
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
@@ -122,7 +122,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="books-grid">
 
       <div class="book-card">
-        <img src="fotos/poesias.jpg" alt="Livro Poesias e xícaras de café">
+        <img src="/fotos/poesias.jpg" alt="Livro Poesias e xícaras de café">
         <div class="book-info">
           <a href="https://link.amazon/B08pbTRfz" target="_blank" rel="noopener" class="btn-amazon">Amazon</a>
           <a href="https://loja.uiclap.com/titulo/ua29250/" target="_blank" rel="noopener" class="btn-uiclap">Uiclap</a>
@@ -130,7 +130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="book-card">
-        <img src="fotos/a primavera.jpg" alt="Livro A primavera é escura sem suas cores">
+        <img src="/fotos/a primavera.jpg" alt="Livro A primavera é escura sem suas cores">
         <div class="book-info">
           <a href="https://link.amazon/B0aW7vjKG" target="_blank" rel="noopener" class="btn-amazon">Amazon</a>
           <a href="https://loja.uiclap.com/titulo/ua38945/" target="_blank" rel="noopener" class="btn-uiclap">Uiclap</a>
@@ -138,7 +138,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="book-card">
-        <img src="fotos/forte como uma arvore.jpg" alt="Livro Forte como uma árvore">
+        <img src="/fotos/forte como uma arvore.jpg" alt="Livro Forte como uma árvore">
         <div class="book-info">
           <a href="https://link.amazon/B02QxktUH" target="_blank" rel="noopener" class="btn-amazon">Amazon</a>
           <a href="https://loja.uiclap.com/titulo/ua174564/" target="_blank" rel="noopener" class="btn-uiclap">Uiclap</a>
@@ -164,7 +164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="about-inner">
 
     <div class="about-photo">
-      <img src="fotos/amanda kviatkovski.JPEG" alt="Amanda Kviatkovski">
+      <img src="/fotos/amanda kviatkovski.JPEG" alt="Amanda Kviatkovski">
     </div>
 
     <div class="about-text">
@@ -290,13 +290,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- FOOTER (partial) -->
 <div id="footer-placeholder"></div>
 
-<!-- Netlify Identity -->
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-
 <!-- Partials JS (navbar + footer) -->
-<script src="js/partials.js"></script>
+<script src="/js/partials.js" defer></script>
 
-<!-- FAQ + Netlify Identity -->
+<!-- FAQ -->
 <script>
   document.querySelectorAll(".faq-item").forEach((item) => {
     const question = item.querySelector(".faq-question");
@@ -304,16 +301,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       question.addEventListener("click", () => item.classList.toggle("active"));
     }
   });
-
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", user => {
-      if (!user) {
-        window.netlifyIdentity.on("login", () => {
-          document.location.href = "/admin/";
-        });
-      }
-    });
-  }
 </script>
 
 </body>

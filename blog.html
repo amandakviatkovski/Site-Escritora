@@ -6,28 +6,12 @@
   <title>Blog — Amanda Kviatkovski</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23FEC724'>AK</text></svg>">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="blog-page">
 
-<!-- NAVBAR -->
-<header class="navbar" id="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="navbar-logo">
-      <img src="fotos/Logotipo%20Amanda%20Kviatkovski.png" alt="Amanda Kviatkovski" class="navbar-logo-img">
-    </a>
-    <nav id="menu">
-      <a href="index.html">Por onde começar</a>
-      <a href="index.html#livros">Livros</a>
-      <a href="index.html#sobre">Sobre</a>
-      <a href="blog.html">Blog</a>
-      <a href="Mente-insubstituivel.html">Curso</a>
-    </nav>
-
-    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
-  </div>
-</header>
+<!-- NAVBAR (partial) -->
+<div id="navbar-placeholder"></div>
 
 <div class="blog-hero">
   <div class="blog-hero-inner">
@@ -66,45 +50,13 @@
   </div>
 </div>
 
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <span class="footer-name">Amanda Kviatkovski</span>
-      <p class="footer-tagline">Poesias intensas como um café forte.</p>
-    </div>
-    <div class="footer-links">
-      <span class="footer-col-title">Navegação</span>
-      <a href="index.html">Início</a>
-      <a href="livros.html">Livros</a>
-      <a href="blog.html">Blog</a>
-      <a href="index.html#sobre">Sobre</a>
-    </div>
-    <div class="footer-social">
-      <span class="footer-col-title">Redes sociais</span>
-      <a href="https://instagram.com/amandakviatkovski" target="_blank" class="footer-social-link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        Instagram
-      </a>
-      <a href="https://www.tiktok.com/@amandakviatkovski" target="_blank" class="footer-social-link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
-        TikTok
-      </a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Amanda Kviatkovski. Feito com intensidade.</span>
-  </div>
-</footer>
+<!-- FOOTER (partial) -->
+<div id="footer-placeholder"></div>
+
+<!-- Partials JS (navbar + footer) -->
+<script src="/js/partials.js" defer></script>
 
 <script>
-  // NAVBAR E MENU MOBILE
-  const navbar = document.getElementById("navbar");
-  const toggle = document.getElementById("menu-toggle");
-  const menu = document.getElementById("menu");
-
-  toggle.addEventListener("click", () => menu.classList.toggle("active"));
-  navbar.classList.add("navbar-light");
-
   const blogList = document.getElementById("blog-list");
   const loadMoreBtn = document.getElementById("load-more-btn");
   const searchInput = document.getElementById("search-input");
@@ -120,10 +72,10 @@
     try {
       console.log("🔄 Carregando posts...");
 
-      const response = await fetch("/posts.json");
+      const response = await fetch("/artigos.json");
 
       if (!response.ok) {
-        throw new Error("Arquivo posts.json não encontrado");
+        throw new Error("Arquivo artigos.json não encontrado");
       }
 
       allPosts = await response.json();
@@ -163,12 +115,9 @@
       return;
     }
 
-    postsAMostrar.forEach((post, index) => {
+    postsAMostrar.forEach((post) => {
       const card = document.createElement("article");
-
-      // Todos os cards no mesmo tamanho (sem destaque)
       card.className = "bento-card bento-regular";
-
       card.setAttribute("data-cat", post.categoria.toLowerCase());
       card.setAttribute("data-search", (post.title + " " + post.excerpt).toLowerCase());
 
@@ -189,7 +138,7 @@
         : '';
 
       card.innerHTML = `
-        <a href="artigos/${post.slug}.html" class="bento-link">
+        <a href="/artigos/${post.slug}.html" class="bento-link">
           ${imagemHTML}
           <div class="bento-content">
             <span class="bento-date">${post.data || 'Data não informada'}</span>

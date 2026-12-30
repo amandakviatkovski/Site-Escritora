@@ -10,7 +10,6 @@ function initNavbar() {
   const navbar = document.getElementById('navbar');
   if (!navbar) return;
 
-  // Páginas de blog/artigo usam navbar clara; home usa escura
   const isLight =
     document.body.classList.contains('blog-page') ||
     document.querySelector('.article-main, .blog-hero, .blog-grid-section') !== null;
@@ -18,7 +17,6 @@ function initNavbar() {
   navbar.classList.toggle('navbar-light', isLight);
   navbar.classList.toggle('navbar-dark', !isLight);
 
-  // Marca o link ativo
   const path = location.pathname
     .replace(/\/index\.html$/, '/')
     .replace(/\.html$/, '')
@@ -37,7 +35,6 @@ function initNavbar() {
     if (active) a.classList.add('nav-active');
   });
 
-  // Menu mobile
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('menu');
   if (toggle && menu) {
@@ -52,7 +49,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       loadPartial('/partials/footer.html', 'footer-placeholder')
     ]);
     initNavbar();
-    document.dispatchEvent(new Event('partials:loaded'));
   } catch (e) {
     console.error('Erro ao carregar partials:', e);
   }

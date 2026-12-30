@@ -1792,13 +1792,15 @@ nav a {
     text-align: center;
     gap: 16px;
   }
-   
-/* Força o @ do Instagram no post a ficar vinho (legível no fundo claro) */
+}
+
+/* =========================
+   CORREÇÃO DO @ NO POST
+========================= */
 body:has(.article-body) .social-tag,
 body:has(.article-main) .social-tag,
 .article-main .social-tag,
-.article-author .social-tag,
-a.social-tag[href*="instagram.com/amandakviatkovski"] {
+.article-author .social-tag {
   color: #A23B34 !important;
   border-color: rgba(162,59,52,0.3) !important;
   background: rgba(162,59,52,0.06) !important;
@@ -1807,11 +1809,8 @@ a.social-tag[href*="instagram.com/amandakviatkovski"] {
 body:has(.article-body) .social-tag:hover,
 body:has(.article-main) .social-tag:hover,
 .article-main .social-tag:hover,
-.article-author .social-tag:hover,
-a.social-tag[href*="instagram.com/amandakviatkovski"]:hover {
+.article-author .social-tag:hover {
   background: rgba(162,59,52,0.12) !important;
   border-color: #A23B34 !important;
   color: #A23B34 !important;
-}
-   
 }
